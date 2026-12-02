@@ -39,15 +39,16 @@ function App() {
   const { phase } = useCountdown(event);
   useEffect(() => {
     const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add({ mobile: '(max-width: 800px) and (prefers-reduced-motion: no-preference)', desktop: '(min-width: 801px) and (prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
       const context = gsap.context(() => {
+        const mobile = conditions.mobile;
         gsap.utils.toArray('.chapter').forEach(chapter => {
           const photo = chapter.querySelector('.chapter-photo img');
-          if (photo) gsap.fromTo(photo, { scale: 1.02 }, { scale: 1.16, ease: 'none', scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true } });
+          if (photo) gsap.fromTo(photo, { scale: mobile ? 1.12 : 1.02, yPercent: mobile ? -4 : 0 }, { scale: mobile ? 1.22 : 1.16, yPercent: mobile ? 4 : 0, ease: 'none', scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true } });
           const copy = chapter.querySelector('.chapter-copy');
-          gsap.fromTo(copy, { y: 38 }, { y: -25, ease: 'none', scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true } });
+          gsap.fromTo(copy, { y: mobile ? 48 : 38, x: mobile ? (copy.classList.contains('right') ? 18 : -18) : 0 }, { y: mobile ? -32 : -25, x: 0, ease: 'none', scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true } });
           const pieces = copy.querySelectorAll('.chapter-number, h2, .chapter-body p');
-          gsap.from(pieces, { y: 24, opacity: 0.25, duration: 0.8, stagger: 0.12, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: copy, start: 'top 88%', once: true } });
+          gsap.from(pieces, { y: mobile ? 42 : 24, opacity: 0.25, duration: mobile ? 1 : 0.8, stagger: 0.12, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: copy, start: 'top 88%', once: true } });
         });
         gsap.to('.progress-bar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true } });
         gsap.utils.toArray('.numbers-list [data-count]').forEach(element => {
