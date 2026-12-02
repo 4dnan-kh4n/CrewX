@@ -1,0 +1,3707 @@
+{
+ "url": "http://127.0.0.1:5175",
+ "at": "2026-12-02T19:43:29.275Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.84,
+    0.4,
+    0.83,
+    0.88,
+    0.93,
+    1,
+    0.87,
+    0.93,
+    0.94,
+    1,
+    1,
+    0.9
+   ],
+   "motion": {
+    "elements": 36,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 36,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 14063,
+     "screens": 15.6,
+     "words": 681,
+     "img": 11,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 12,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 10,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "gallery-6.jpg",
+      "event-stage-team.png",
+      "gallery-1.jpg",
+      "gallery-7.jpg",
+      "gallery-4.jpg",
+      "showtime-ai-enhanced.png",
+      "adani-event.png",
+      "gallery-2.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every great event starts with people.",
+     "words": 6,
+     "chars": 37,
+     "lines": 2,
+     "size": 110.9,
+     "vw": 7.7,
+     "font": "Switzer",
+     "weight": 600,
+     "tracking": -0.065,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.56,
+     "top": 391,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every great event starts with people.",
+     "words": 6,
+     "lines": 2,
+     "size": 110.9,
+     "font": "Switzer"
+    },
+    "headings": [
+     {
+      "text": "crewX WORKFORCE SOLUTION",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 22,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Every great event starts with people.",
+      "words": 6,
+      "chars": 37,
+      "lines": 2,
+      "size": 110.9,
+      "vw": 7.7,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.56,
+      "top": 391,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Before the lights turn on. Before the first guest arrives.",
+      "words": 10,
+      "chars": 58,
+      "lines": 2,
+      "size": 28.8,
+      "vw": 2,
+      "font": "Switzer",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.4,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.26,
+      "top": 1107,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "There is a crew.",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 110.9,
+      "vw": 7.7,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.48,
+      "top": 1231,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "First, there is a plan.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 97.9,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.56,
+      "top": 1916,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "We bring the team together.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 97.9,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.47,
+      "top": 3204,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "There is a job for every crew.",
+      "words": 7,
+      "chars": 30,
+      "lines": 2,
+      "size": 74.9,
+      "vw": 5.2,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 4341,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Behind the scenes, we get to work.",
+      "words": 7,
+      "chars": 34,
+      "lines": 2,
+      "size": 97.9,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.56,
+      "top": 5680,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Then the lights come on.",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 97.9,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.47,
+      "top": 7009,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Moments we know.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 93.6,
+      "vw": 6.5,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 8120,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "300+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.12,
+      "top": 9549,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "12+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 9549,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "56+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 9549,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Together, we go further.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 9566,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The best part? The people.",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 97.9,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.56,
+      "top": 10335,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Different events. One team.",
+      "words": 4,
+      "chars": 27,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.06,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 11521,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "People first. Always.",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 12041,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Let's make your event happen.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 110.9,
+      "vw": 7.7,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 12714,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "crewX WORKFORCE SOLUTION",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 13321,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "crewX",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 360,
+      "vw": 25,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.09,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 13679,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 20,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 3,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Switzer",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      8,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      26,
+      29,
+      36,
+      72,
+      75,
+      86,
+      94,
+      98,
+      111,
+      360
+     ],
+     "sizeCount": 19,
+     "notLoaded": [],
+     "body": {
+      "font": "Switzer",
+      "size": 21.6,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18
+     },
+     "measureChars": 78,
+     "max": {
+      "size": 360,
+      "vw": 25,
+      "font": "Switzer",
+      "text": "crew"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 30,
+     "microLabelShare": 0.175,
+     "microSamples": [
+      "A STORY ABOUT THE PEOPLE BEHIND THE SHOW",
+      "BHOPAL · MADHYA PRADESH",
+      "SCROLL TO BEGIN ↓",
+      "THIS IS THEIR STORY ↓",
+      "01 THE CREW STORY",
+      "CREWX · BEHIND THE SCENES"
+     ],
+     "upperShare": 0.19,
+     "centerShare": 0.03,
+     "smallText": 30
+    },
+    "eyebrows": [
+     {
+      "text": "A STORY ABOUT THE PEOPLE BEHIND THE SHOW",
+      "above": "Every great event starts with people.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 350
+     },
+     {
+      "text": "03 EVERY ROLE MATTERS",
+      "above": "There is a job for every crew.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4299
+     },
+     {
+      "text": "06 MOMENTS WE HAVE SHARED",
+      "above": "Moments we know.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 8079
+     },
+     {
+      "text": "OUR CREW, OUR REACH",
+      "above": "Together, we go further.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 9519
+     },
+     {
+      "text": "THE PEOPLE BEHIND THE MOMENT",
+      "above": "Different events. One team.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11433
+     },
+     {
+      "text": "08 THE PERSON BEHIND CREWX",
+      "above": "People first. Always.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11999
+     },
+     {
+      "text": "YOUR STORY STARTS HERE",
+      "above": "Let's make your event happen.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 12672
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0b0b0b",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0b0b0b",
+       "top": 900,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#e8e8e3",
+       "top": 4185,
+       "hsl": {
+        "h": 60,
+        "s": 0.1,
+        "l": 0.9
+       }
+      },
+      {
+       "color": "#050505",
+       "top": 6644,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.02
+       }
+      },
+      {
+       "color": "#151515",
+       "top": 8363,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.08
+       }
+      },
+      {
+       "color": "#ff6333",
+       "top": 9385,
+       "hsl": {
+        "h": 14,
+        "s": 1,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#171717",
+       "top": 11275,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.09
+       }
+      },
+      {
+       "color": "#191919",
+       "top": 11895,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f5f5f2",
+       "share": 0.3
+      },
+      {
+       "color": "#444444",
+       "share": 0.14
+      },
+      {
+       "color": "#111111",
+       "share": 0.13
+      },
+      {
+       "color": "#bbbbbb",
+       "share": 0.08
+      },
+      {
+       "color": "#aaaaaa",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#ff6333",
+      "hsl": {
+       "h": 14,
+       "s": 1,
+       "l": 0.6
+      },
+      "fg": "#111111"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 57,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the story",
+      "Hire our crew ↗",
+      "Come behind the scenes ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 6,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 8,
+     "hairlineSamples": [
+      "div.service 576px",
+      "div.service 576px",
+      "div.service 576px",
+      "div.service 576px",
+      "div.service 576px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 10,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 84,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "switzer"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 14063,
+    "margins": {
+     "left": 72,
+     "right": 72
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 900,
+      "words": 39,
+      "media": 1,
+      "middle": 354,
+      "heading": {
+       "text": "Every great event",
+       "size": 111,
+       "tag": "h1"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div#story.story-opening",
+      "tag": "div",
+      "top": 900,
+      "height": 675,
+      "words": 19,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "There is a",
+       "size": 111,
+       "tag": "h2"
+      },
+      "left": 375,
+      "right": 375,
+      "textLeft": 375,
+      "textRight": 375,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1575,
+      "height": 1305,
+      "words": 46,
+      "media": 0,
+      "middle": 599,
+      "heading": {
+       "text": "First, there is",
+       "size": 98,
+       "tag": "h2"
+      },
+      "left": 101,
+      "right": 101,
+      "textLeft": 101,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 2880,
+      "height": 1305,
+      "words": 50,
+      "media": 0,
+      "middle": 347,
+      "heading": {
+       "text": "We bring the",
+       "size": 98,
+       "tag": "h2"
+      },
+      "left": 101,
+      "right": 101,
+      "textLeft": 101,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#services.services-story",
+      "tag": "section",
+      "top": 4185,
+      "height": 1154,
+      "words": 58,
+      "media": 1,
+      "middle": 108,
+      "heading": {
+       "text": "There is a job",
+       "size": 75,
+       "tag": "h2"
+      },
+      "left": 36,
+      "right": 72,
+      "textLeft": 792,
+      "textRight": 142,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 5339,
+      "height": 1305,
+      "words": 53,
+      "media": 0,
+      "middle": 367,
+      "heading": {
+       "text": "Behind the scenes,",
+       "size": 98,
+       "tag": "h2"
+      },
+      "left": 101,
+      "right": 101,
+      "textLeft": 101,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter.showtime",
+      "tag": "section",
+      "top": 6644,
+      "height": 1305,
+      "words": 38,
+      "media": 0,
+      "middle": 347,
+      "heading": {
+       "text": "Then the lights",
+       "size": 98,
+       "tag": "h2"
+      },
+      "left": 101,
+      "right": 101,
+      "textLeft": 101,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#experience.moment",
+      "tag": "section",
+      "top": 7949,
+      "height": 1436,
+      "words": 98,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Moments",
+       "size": 94,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.crew-numbers",
+      "tag": "section",
+      "top": 9385,
+      "height": 585,
+      "words": 32,
+      "media": 0,
+      "middle": 202,
+      "heading": {
+       "text": "Together, we",
+       "size": 86,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 166,
+      "textLeft": 72,
+      "textRight": 166,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 9970,
+      "height": 1305,
+      "words": 39,
+      "media": 0,
+      "middle": 546,
+      "heading": {
+       "text": "The best part?",
+       "size": 98,
+       "tag": "h2"
+      },
+      "left": 101,
+      "right": 101,
+      "textLeft": 101,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.filmstrip",
+      "tag": "section",
+      "top": 11275,
+      "height": 620,
+      "words": 9,
+      "media": 1,
+      "middle": 72,
+      "heading": {
+       "text": "Different events.",
+       "size": 72,
+       "tag": "p"
+      },
+      "left": 0,
+      "right": 174,
+      "textLeft": 792,
+      "textRight": 174,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.founder",
+      "tag": "section",
+      "top": 11895,
+      "height": 632,
+      "words": 37,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "People first.",
+       "size": 86,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 872,
+      "textLeft": 72,
+      "textRight": 872,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact",
+      "tag": "section",
+      "top": 12528,
+      "height": 728,
+      "words": 39,
+      "media": 0,
+      "middle": 210,
+      "heading": {
+       "text": "Let's make your",
+       "size": 111,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 133,
+      "textLeft": 72,
+      "textRight": 133,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 13256,
+      "height": 807,
+      "words": 83,
+      "media": 0,
+      "middle": 128,
+      "heading": {
+       "text": "crew",
+       "size": 360,
+       "tag": "div"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 9236,
+      "height": 280
+     },
+     {
+      "top": 12384,
+      "height": 284
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Every great event starts with people.",
+      "size": 111,
+      "top": 391,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 72,
+      "n": 14
+     },
+     {
+      "x": 101,
+      "n": 9
+     },
+     {
+      "x": 659,
+      "n": 9
+     },
+     {
+      "x": 792,
+      "n": 3
+     },
+     {
+      "x": 688,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 36,
+    "bodySize": 22,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.78,
+    0.37,
+    0.81,
+    0.83,
+    1,
+    1,
+    0.85,
+    0.78,
+    1,
+    1,
+    0.79,
+    0.87
+   ],
+   "motion": {
+    "elements": 41,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 41,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 14444,
+     "screens": 14.1,
+     "words": 671,
+     "img": 11,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 12,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 11,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "gallery-6.jpg",
+      "event-stage-team.png",
+      "gallery-1.jpg",
+      "gallery-7.jpg",
+      "gallery-4.jpg",
+      "showtime-ai-enhanced.png",
+      "adani-event.png",
+      "gallery-2.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every great event starts with people.",
+     "words": 6,
+     "chars": 37,
+     "lines": 2,
+     "size": 75,
+     "vw": 9.8,
+     "font": "Switzer",
+     "weight": 600,
+     "tracking": -0.065,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.71,
+     "top": 552,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every great event starts with people.",
+     "words": 6,
+     "lines": 2,
+     "size": 75,
+     "font": "Switzer"
+    },
+    "headings": [
+     {
+      "text": "crewX WORKFORCE SOLUTION",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 17,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Every great event starts with people.",
+      "words": 6,
+      "chars": 37,
+      "lines": 2,
+      "size": 75,
+      "vw": 9.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.71,
+      "top": 552,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "There is a crew.",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.56,
+      "top": 1400,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "First, there is a plan.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2233,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "We bring the team together.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3513,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "There is a job for every crew.",
+      "words": 7,
+      "chars": 30,
+      "lines": 2,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5012,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Behind the scenes, we get to work.",
+      "words": 7,
+      "chars": 34,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6291,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Then the lights come on.",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7592,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Moments we know.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 8546,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Together, we go further.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 9578,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "300+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.14,
+      "top": 9816,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "12+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.1,
+      "top": 9816,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "56+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.1,
+      "top": 9816,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "The best part? The people.",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10545,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Different events. One team.",
+      "words": 4,
+      "chars": 27,
+      "lines": 3,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.06,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 11496,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "People first. Always.",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 55,
+      "vw": 7.2,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11907,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Let's make your event happen.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 59.1,
+      "vw": 7.7,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 12806,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "crewX WORKFORCE SOLUTION",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 13528,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "crewX",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 192,
+      "vw": 25,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.09,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 14128,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 19,
+     "maxLines": 3,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Switzer",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      8,
+      10,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      20,
+      24,
+      36,
+      48,
+      52,
+      55,
+      59,
+      69,
+      75,
+      192
+     ],
+     "sizeCount": 18,
+     "notLoaded": [],
+     "body": {
+      "font": "Switzer",
+      "size": 18,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18
+     },
+     "measureChars": 77,
+     "max": {
+      "size": 192,
+      "vw": 25,
+      "font": "Switzer",
+      "text": "crew"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 30,
+     "microLabelShare": 0.178,
+     "microSamples": [
+      "A STORY ABOUT THE PEOPLE BEHIND THE SHOW",
+      "BHOPAL · MADHYA PRADESH",
+      "SCROLL TO BEGIN ↓",
+      "THIS IS THEIR STORY ↓",
+      "01 THE CREW STORY",
+      "CREWX · BEHIND THE SCENES"
+     ],
+     "upperShare": 0.19,
+     "centerShare": 0.03,
+     "smallText": 30
+    },
+    "eyebrows": [
+     {
+      "text": "A STORY ABOUT THE PEOPLE BEHIND THE SHOW",
+      "above": "Every great event starts with people.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 511
+     },
+     {
+      "text": "03 EVERY ROLE MATTERS",
+      "above": "There is a job for every crew.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4970
+     },
+     {
+      "text": "06 MOMENTS WE HAVE SHARED",
+      "above": "Moments we know.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 8504
+     },
+     {
+      "text": "OUR CREW, OUR REACH",
+      "above": "Together, we go further.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 9531
+     },
+     {
+      "text": "THE PEOPLE BEHIND THE MOMENT",
+      "above": "Different events. One team.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11432
+     },
+     {
+      "text": "08 THE PERSON BEHIND CREWX",
+      "above": "People first. Always.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11865
+     },
+     {
+      "text": "YOUR STORY STARTS HERE",
+      "above": "Let's make your event happen.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 12764
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0b0b0b",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0b0b0b",
+       "top": 1024,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#e8e8e3",
+       "top": 4352,
+       "hsl": {
+        "h": 60,
+        "s": 0.1,
+        "l": 0.9
+       }
+      },
+      {
+       "color": "#050505",
+       "top": 7130,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.02
+       }
+      },
+      {
+       "color": "#ff6333",
+       "top": 9437,
+       "hsl": {
+        "h": 14,
+        "s": 1,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#191919",
+       "top": 11771,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f5f5f2",
+       "share": 0.29
+      },
+      {
+       "color": "#444444",
+       "share": 0.14
+      },
+      {
+       "color": "#111111",
+       "share": 0.13
+      },
+      {
+       "color": "#bbbbbb",
+       "share": 0.08
+      },
+      {
+       "color": "#aaaaaa",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#111111"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 2,
+     "radius": 0,
+     "height": 49,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the story",
+      "Come behind the scenes ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 6,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 8,
+     "hairlineSamples": [
+      "div.service 691px",
+      "div.service 691px",
+      "div.service 691px",
+      "div.service 691px",
+      "div.service 691px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 11,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 75,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "switzer"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 14444,
+    "margins": {
+     "left": 38,
+     "right": 38
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 1024,
+      "words": 39,
+      "media": 1,
+      "middle": 33,
+      "heading": null,
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 38,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div#story.story-opening",
+      "tag": "div",
+      "top": 1024,
+      "height": 768,
+      "words": 19,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "There is a",
+       "size": 69,
+       "tag": "h2"
+      },
+      "left": 169,
+      "right": 169,
+      "textLeft": 169,
+      "textRight": 169,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1792,
+      "height": 1280,
+      "words": 46,
+      "media": 0,
+      "middle": 66,
+      "heading": {
+       "text": "First, there is",
+       "size": 69,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 54,
+      "textLeft": 38,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 3072,
+      "height": 1280,
+      "words": 50,
+      "media": 0,
+      "middle": 78,
+      "heading": {
+       "text": "We bring the",
+       "size": 69,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 54,
+      "textLeft": 38,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#services.services-story",
+      "tag": "section",
+      "top": 4352,
+      "height": 1498,
+      "words": 58,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "There is a job",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 231,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 5850,
+      "height": 1280,
+      "words": 53,
+      "media": 0,
+      "middle": 44,
+      "heading": {
+       "text": "Behind the scenes,",
+       "size": 69,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 54,
+      "textLeft": 38,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter.showtime",
+      "tag": "section",
+      "top": 7130,
+      "height": 1280,
+      "words": 38,
+      "media": 0,
+      "middle": 88,
+      "heading": {
+       "text": "Then the lights",
+       "size": 69,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 54,
+      "textLeft": 38,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#experience.moment",
+      "tag": "section",
+      "top": 8410,
+      "height": 1027,
+      "words": 98,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Moments",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.crew-numbers",
+      "tag": "section",
+      "top": 9437,
+      "height": 632,
+      "words": 32,
+      "media": 0,
+      "middle": 89,
+      "heading": {
+       "text": "Together, we",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 151,
+      "textLeft": 38,
+      "textRight": 151,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 10069,
+      "height": 1280,
+      "words": 39,
+      "media": 0,
+      "middle": 75,
+      "heading": {
+       "text": "The best part?",
+       "size": 69,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 54,
+      "textLeft": 38,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.filmstrip",
+      "tag": "section",
+      "top": 11349,
+      "height": 422,
+      "words": 9,
+      "media": 1,
+      "middle": 38,
+      "heading": {
+       "text": "Different events.",
+       "size": 48,
+       "tag": "p"
+      },
+      "left": 0,
+      "right": 105,
+      "textLeft": 422,
+      "textRight": 105,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.founder",
+      "tag": "section",
+      "top": 11771,
+      "height": 898,
+      "words": 37,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "People first.",
+       "size": 55,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 144,
+      "textLeft": 38,
+      "textRight": 224,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact",
+      "tag": "section",
+      "top": 12670,
+      "height": 793,
+      "words": 39,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Let's make your",
+       "size": 59,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 254,
+      "textLeft": 38,
+      "textRight": 254,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 13463,
+      "height": 981,
+      "words": 83,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "crew",
+       "size": 36,
+       "tag": "a"
+      },
+      "left": 38,
+      "right": 129,
+      "textLeft": 38,
+      "textRight": 129,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Every great event starts with people.",
+      "size": 75,
+      "top": 552,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 38,
+      "n": 36
+     }
+    ],
+    "leftBlocks": 36,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.87,
+    0.44,
+    0.84,
+    0.79,
+    1,
+    1,
+    0.89,
+    0.8,
+    1,
+    1,
+    1,
+    0.85
+   ],
+   "motion": {
+    "elements": 36,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 36,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 13384,
+     "screens": 15.9,
+     "words": 671,
+     "img": 11,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 12,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 10,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "gallery-6.jpg",
+      "event-stage-team.png",
+      "gallery-1.jpg",
+      "gallery-7.jpg",
+      "gallery-4.jpg",
+      "showtime-ai-enhanced.png",
+      "adani-event.png",
+      "gallery-2.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every great event starts with people.",
+     "words": 6,
+     "chars": 37,
+     "lines": 2,
+     "size": 45,
+     "vw": 11.5,
+     "font": "Switzer",
+     "weight": 600,
+     "tracking": -0.065,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 456,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every great event starts with people.",
+     "words": 6,
+     "lines": 2,
+     "size": 45,
+     "font": "Switzer"
+    },
+    "headings": [
+     {
+      "text": "crewX WORKFORCE SOLUTION",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.29,
+      "top": 17,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "+",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.04,
+      "top": 23,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Every great event starts with people.",
+      "words": 6,
+      "chars": 37,
+      "lines": 2,
+      "size": 45,
+      "vw": 11.5,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 456,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "There is a crew.",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 46,
+      "vw": 11.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 1164,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "First, there is a plan.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 42,
+      "vw": 10.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1854,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "We bring the team together.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 42,
+      "vw": 10.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2895,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "There is a job for every crew.",
+      "words": 7,
+      "chars": 30,
+      "lines": 2,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4011,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Behind the scenes, we get to work.",
+      "words": 7,
+      "chars": 34,
+      "lines": 2,
+      "size": 42,
+      "vw": 10.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5242,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Then the lights come on.",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 42,
+      "vw": 10.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6333,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Moments we know.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7139,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Together, we go further.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 8670,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "300+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 8928,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "12+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 9050,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "56+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 9160,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "The best part? The people.",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 42,
+      "vw": 10.8,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 9703,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Different events. One team.",
+      "words": 4,
+      "chars": 27,
+      "lines": 2,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.06,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10853,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "People first. Always.",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11203,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Let's make your event happen.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Switzer",
+      "weight": 600,
+      "tracking": -0.065,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11643,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "crewX WORKFORCE SOLUTION",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.29,
+      "top": 12344,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "crewX",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 97.5,
+      "vw": 25,
+      "font": "Switzer",
+      "weight": 700,
+      "tracking": -0.09,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 13164,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 20,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 3,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Switzer",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      8,
+      10,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      20,
+      24,
+      36,
+      42,
+      45,
+      46,
+      48,
+      52,
+      98
+     ],
+     "sizeCount": 17,
+     "notLoaded": [],
+     "body": {
+      "font": "Switzer",
+      "size": 18,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18
+     },
+     "measureChars": 39,
+     "max": {
+      "size": 97.5,
+      "vw": 25,
+      "font": "Switzer",
+      "text": "crew"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 30,
+     "microLabelShare": 0.178,
+     "microSamples": [
+      "A STORY ABOUT THE PEOPLE BEHIND THE SHOW",
+      "BHOPAL · MADHYA PRADESH",
+      "SCROLL TO BEGIN ↓",
+      "THIS IS THEIR STORY ↓",
+      "01 THE CREW STORY",
+      "CREWX · BEHIND THE SCENES"
+     ],
+     "upperShare": 0.19,
+     "centerShare": 0.03,
+     "smallText": 30
+    },
+    "eyebrows": [
+     {
+      "text": "A STORY ABOUT THE PEOPLE BEHIND THE SHOW",
+      "above": "Every great event starts with people.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 415
+     },
+     {
+      "text": "03 EVERY ROLE MATTERS",
+      "above": "There is a job for every crew.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3969
+     },
+     {
+      "text": "06 MOMENTS WE HAVE SHARED",
+      "above": "Moments we know.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7097
+     },
+     {
+      "text": "OUR CREW, OUR REACH",
+      "above": "Together, we go further.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 8623
+     },
+     {
+      "text": "THE PEOPLE BEHIND THE MOMENT",
+      "above": "Different events. One team.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 10789
+     },
+     {
+      "text": "08 THE PERSON BEHIND CREWX",
+      "above": "People first. Always.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11161
+     },
+     {
+      "text": "YOUR STORY STARTS HERE",
+      "above": "Let's make your event happen.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 11601
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0b0b0b",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0b0b0b",
+       "top": 844,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#e8e8e3",
+       "top": 3587,
+       "hsl": {
+        "h": 60,
+        "s": 0.1,
+        "l": 0.9
+       }
+      },
+      {
+       "color": "#050505",
+       "top": 5948,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.02
+       }
+      },
+      {
+       "color": "#ff6333",
+       "top": 8529,
+       "hsl": {
+        "h": 14,
+        "s": 1,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#171717",
+       "top": 10359,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.09
+       }
+      },
+      {
+       "color": "#191919",
+       "top": 11067,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f5f5f2",
+       "share": 0.29
+      },
+      {
+       "color": "#444444",
+       "share": 0.14
+      },
+      {
+       "color": "#111111",
+       "share": 0.13
+      },
+      {
+       "color": "#bbbbbb",
+       "share": 0.08
+      },
+      {
+       "color": "#aaaaaa",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#111111"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 2,
+     "radius": 0,
+     "height": 49,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the story",
+      "Come behind the scenes ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 6,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 8,
+     "hairlineSamples": [
+      "div.service 351px",
+      "div.service 351px",
+      "div.service 351px",
+      "div.service 351px",
+      "div.service 351px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 10,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 75,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "switzer"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 13384,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 844,
+      "words": 39,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Every great event",
+       "size": 45,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div#story.story-opening",
+      "tag": "div",
+      "top": 844,
+      "height": 633,
+      "words": 19,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "There is a",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 52,
+      "right": 52,
+      "textLeft": 52,
+      "textRight": 52,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1477,
+      "height": 1055,
+      "words": 46,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "First, there is",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 21,
+      "textLeft": 20,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 2532,
+      "height": 1055,
+      "words": 50,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "We bring the",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 26,
+      "textLeft": 20,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#services.services-story",
+      "tag": "section",
+      "top": 3587,
+      "height": 1306,
+      "words": 58,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "There is a job",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 4893,
+      "height": 1055,
+      "words": 53,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Behind the scenes,",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 27,
+      "textLeft": 20,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.chapter.showtime",
+      "tag": "section",
+      "top": 5948,
+      "height": 1055,
+      "words": 38,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Then the lights",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 27,
+      "textLeft": 20,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "div.moment-intro",
+      "tag": "div",
+      "top": 7093,
+      "height": 267,
+      "words": 32,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Moments",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 24,
+      "textLeft": 20,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.moment-grid",
+      "tag": "div",
+      "top": 7425,
+      "height": 683,
+      "words": 16,
+      "media": 2,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 140,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.experience-copy",
+      "tag": "div",
+      "top": 8172,
+      "height": 248,
+      "words": 50,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 24,
+      "textLeft": 20,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.crew-numbers",
+      "tag": "section",
+      "top": 8529,
+      "height": 776,
+      "words": 32,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Together, we",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 47,
+      "textLeft": 20,
+      "textRight": 47,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 9304,
+      "height": 1055,
+      "words": 39,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "The best part?",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 27,
+      "textLeft": 20,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.filmstrip",
+      "tag": "section",
+      "top": 10359,
+      "height": 708,
+      "words": 9,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Different events.",
+       "size": 48,
+       "tag": "p"
+      },
+      "left": 20,
+      "right": 55,
+      "textLeft": 20,
+      "textRight": 55,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.founder",
+      "tag": "section",
+      "top": 11067,
+      "height": 440,
+      "words": 37,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "People first.",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 21,
+      "textLeft": 20,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact",
+      "tag": "section",
+      "top": 11507,
+      "height": 772,
+      "words": 39,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Let's make your",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 36,
+      "textLeft": 20,
+      "textRight": 36,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 12279,
+      "height": 1106,
+      "words": 83,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "crew",
+       "size": 36,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 31,
+      "textLeft": 20,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Every great event starts with people.",
+      "size": 45,
+      "top": 456,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 36
+     }
+    ],
+    "leftBlocks": 36,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "7 eyebrow/kicker label(s) above headings: \"A STORY ABOUT THE PEOPLE BEHIND THE SHOW\" above \"Every great event starts with people.\"; \"03 EVERY ROLE MATTERS\" above \"There is a job for every crew.\"; \"06 MOMENTS WE HAVE SHARED\" above \"Moments we know.\"; \"OUR CREW, OUR REACH\" above \"Together, we go further.\"; \"THE PEOPLE BEHIND THE MOMENT\" above \"Different events. One team.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "30 tiny uppercase letter-spaced labels (e.g. \"A STORY ABOUT THE PEOPLE BEHIND THE SHOW\", \"BHOPAL · MADHYA PRADESH\", \"SCROLL TO BEGIN ↓\", \"THIS IS THEIR STORY ↓\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "8 thin rule(s)/divider line(s): div.service 576px | div.service 576px | div.service 576px | div.service 576px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "19 different font sizes (8, 12, 13, 15, 16, 17, 18, 20, 22, 26, 29, 36, 72, 75, 86, 94, 98, 111, 360).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "30 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "dev-server",
+   "width": 1440,
+   "message": "This page is served by a development server (Vite, webpack or Next in dev mode).",
+   "fix": "Run the last gate on the production build too (vite build && vite preview, next build && next start, or the built index.html): minifiers and bundlers change the CSS a visitor receives.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "lopsided",
+   "width": 1440,
+   "message": "A section keeps its content on one side and leaves 872px of the width empty: \"People first.\".",
+   "fix": "Fill the other side with what the section has (its picture, a second column, the figure), or defend the void in one sentence."
+  },
+  {
+   "level": "WARN",
+   "id": "pinned-over-picture",
+   "width": 1440,
+   "message": "Pinned large text slides across pictures while the page scrolls: \"First, there is a plan.\" (screen 3, 100% over a picture); \"We bring the team together.\" (screen 5, 100% over a picture); \"Behind the scenes, we get to work.\" (screen 7, 100% over a picture)",
+   "fix": "Jurors read a pinned title crossing drawings or photographs as a collision. Keep the pictures in the column the title does not occupy, or unpin it.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "1 headline(s) wrap past two lines at 768px: \"Different events. One team.\" → 3 lines (4 words, 48px, a paragraph set above 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\desktop-fold.jpg",
+   "pages": [
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\desktop-page-01.jpg",
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\desktop-page-02.jpg",
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\tablet-fold.jpg",
+   "pages": [
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\tablet-page-01.jpg",
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\mobile-fold.jpg",
+   "pages": [
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\mobile-page-01.jpg",
+    "G:\\CODING PROJECTS\\CrewX\\.taste-skill\\spacing-review\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
