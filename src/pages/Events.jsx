@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useCountdown } from '../hooks/useCountdown';
 import { event, eventPhase, recruitmentIsOpen, openDepartment, recruitmentLabel } from '../data/event';
+import { volunteerCommunityUrl } from '../data/links';
 import { EventCountdown } from '../components/EventCountdown';
 
 const eventUrl = `/events/${event.slug}`;
@@ -63,7 +64,7 @@ export function JoinPage() {
   const joinEvent = open && params.get('event') === event.slug;
   const requestedDepartment = params.get('department') || '';
   const initialDepartment = openDepartment(event, requestedDepartment);
-  return <><BackHeader/><main className="event-section join-page"><span className="chapter-number">JOIN THE CREW</span><h1>Be part of<br/><em>what makes it happen.</em></h1><p>{joinEvent ? 'Tell us about yourself and choose an open department for Nucleya Live.' : open ? 'Tell us a little about yourself and your event experience.' : 'Tell us a little about yourself and your event experience. ' + recruitmentLabel(event) + '.'}</p><EmailForm kind="join" joinEvent={joinEvent} initialDepartment={initialDepartment}/></main><EventFooter/></>;
+  return <><BackHeader/><main className="event-section join-page"><span className="chapter-number">JOIN THE CREW</span><h1>Be part of<br/><em>what makes it happen.</em></h1><p>{joinEvent ? 'Tell us about yourself and choose an open department for Nucleya Live.' : open ? 'Tell us a little about yourself and your event experience.' : 'Tell us a little about yourself and your event experience. ' + recruitmentLabel(event) + '.'}</p><div className="join-community"><p>Want to connect with other volunteers? Join our WhatsApp community.</p><a className="button" href={volunteerCommunityUrl} target="_blank" rel="noopener noreferrer">Join WhatsApp community ↗</a></div><EmailForm kind="join" joinEvent={joinEvent} initialDepartment={initialDepartment}/></main><EventFooter/></>;
 }
 
 

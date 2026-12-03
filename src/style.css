@@ -39,3 +39,5 @@
   .story-main > *{transition:opacity .5s ease,filter .5s ease}
   .story-main > .story-pending:not(:focus-within){opacity:.7;filter:blur(3px)}
 }
+
+.community-link{display:inline-block;max-width:100%;margin-top:18px;color:#101010;font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:4px}.community-link:hover{color:#fff}.join-community{margin-top:28px;max-width:650px}.join-community p{color:#ccc;font-size:17px;line-height:1.5}.join-community .button{margin-top:8px}
