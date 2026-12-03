@@ -34,3 +34,8 @@
 
 /* Keep both slide copies in the same grid so the tallest one sets a stable hero height. */
 .slider-stage{display:grid;position:relative;z-index:2;align-items:end;margin:auto 5% 0}.slider-stage .slider-copy{grid-area:1/1;visibility:hidden;pointer-events:none;margin:0;min-width:0}.slider-stage .slider-copy.is-current{visibility:visible;pointer-events:auto}
+
+@media (max-width:800px) and (prefers-reduced-motion:no-preference){
+  .story-main > *{transition:opacity .5s ease,filter .5s ease}
+  .story-main > .story-pending:not(:focus-within){opacity:.7;filter:blur(3px)}
+}

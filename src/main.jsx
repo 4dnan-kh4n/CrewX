@@ -38,6 +38,31 @@ function App() {
   const [announcement, setAnnouncement] = useState(true);
   const { phase } = useCountdown(event);
   useEffect(() => {
+    const media = window.matchMedia('(max-width: 800px) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    const sections = () => [...(root.current?.querySelector('main')?.children || [])];
+    const update = () => {
+      frame = 0;
+      const items = sections();
+      const midpoint = window.innerHeight / 2;
+      let current = 0;
+      items.forEach((item, index) => { if (item.getBoundingClientRect().top <= midpoint) current = index; });
+      items.forEach((item, index) => item.classList.toggle('story-pending', media.matches && index > current));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    media.addEventListener('change', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      media.removeEventListener('change', schedule);
+      sections().forEach(item => item.classList.remove('story-pending'));
+    };
+  }, [phase]);
+  useEffect(() => {
     const media = gsap.matchMedia();
     media.add({ mobile: '(max-width: 800px) and (prefers-reduced-motion: no-preference)', desktop: '(min-width: 801px) and (prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
       const context = gsap.context(() => {
@@ -73,7 +98,7 @@ function App() {
   return <div ref={root} id="top">
     <a className="skip" href="#story">Skip to the story</a>
     {announcement && phase === 'upcoming' && <div className="announcement"><Link to={`/events/${event.slug}`}>{event.name.toUpperCase()} · {event.bannerDate} · {event.shortVenue.toUpperCase()} <span>EXPLORE EVENT ↗</span></Link><button onClick={() => setAnnouncement(false)} aria-label="Dismiss event announcement">×</button></div>}<header className={`header ${announcement && phase === 'upcoming' ? 'with-announcement' : ''}`}><Brand/><button className="menu-toggle" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'} <span>{menu ? '×' : '+'}</span></button><nav id="nav" className={menu ? 'nav open' : 'nav'} aria-label="Main navigation"><a href="#story" onClick={() => setMenu(false)}>Our story</a><a href="#services" onClick={() => setMenu(false)}>What we do</a><details className="nav-events"><summary>Events</summary><div><Link to="/events" onClick={() => setMenu(false)}>Upcoming events</Link><a href="#experience" onClick={() => setMenu(false)}>Previous events</a></div></details><a href="#experience" onClick={() => setMenu(false)}>Our experience</a><a href="#contact" onClick={() => setMenu(false)}>Contact</a><a className="nav-cta" href="https://wa.me/917225922802">Hire our crew ↗</a></nav><div className="progress"><div className="progress-bar"/></div></header>
-    <main>
+    <main className="story-main">
       <HeroSlider/>
       <FeaturedEvent/>
       <div className="story-opening" id="story"><p>Before the lights turn on.<br/>Before the first guest arrives.</p><h2>There is a <em>crew.</em></h2><span>THIS IS THEIR STORY ↓</span></div>
@@ -92,9 +117,28 @@ function App() {
   </div>;
 }
 
+const pageMetadata = {
+  '/': ['CrewX Workforce Solution | Event Crew in Bhopal', 'CrewX Workforce Solution provides event crew, volunteers and on-ground support in Bhopal, Indore and across Madhya Pradesh.'],
+  '/events': ['Events in Bhopal | CrewX Workforce Solution', 'Explore CrewX event updates, including Nucleya Live Bhopal on 31 December 2026.'],
+  '/events/nucleya-live-bhopal': ['Nucleya Live Bhopal 2026 | New Year Event | CrewX', 'Nucleya Live in Bhopal on 31 December 2026: explore the planned New Year event, venue, lineup and ticket information.'],
+  '/join': ['Join the Crew | CrewX Workforce Solution', 'Join the CrewX event crew network in Bhopal and tell us about your event experience.'],
+};
+function PageMetadata() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const [title, description] = pageMetadata[pathname] || pageMetadata['/'];
+    document.title = title;
+    document.querySelector('meta[name="description"]').setAttribute('content', description);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = `https://teamcrewx.vercel.app${pageMetadata[pathname] ? pathname : '/'}`;
+  }, [pathname]);
+  return null;
+}
+
 function ScrollReset() { const { pathname, hash } = useLocation(); useEffect(() => { if (hash) { requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView()); } else { window.scrollTo(0, 0); } }, [pathname, hash]); return null; }
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><ScrollReset/><Routes><Route path='/' element={<App/>}/><Route path='/events' element={<EventsPage/>}/><Route path='/events/nucleya-live-bhopal' element={<EventDetails/>}/><Route path='/join' element={<JoinPage/>}/></Routes></BrowserRouter>);
+createRoot(document.getElementById('root')).render(<BrowserRouter><PageMetadata/><ScrollReset/><Routes><Route path='/' element={<App/>}/><Route path='/events' element={<EventsPage/>}/><Route path='/events/nucleya-live-bhopal' element={<EventDetails/>}/><Route path='/join' element={<JoinPage/>}/></Routes></BrowserRouter>);
 
 
 
