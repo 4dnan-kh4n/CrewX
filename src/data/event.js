@@ -1,6 +1,6 @@
 export const event = {
   slug: 'nucleya-live-bhopal', name: 'Nucleya Live', dateLabel: '31 December 2026', shortDate: '31 DEC 2026', bannerDate: '31 DECEMBER',
-  venue: 'Bittan Market Ground, Bhopal, Madhya Pradesh', shortVenue: 'Bittan Market Ground, Bhopal', organiser: 'Studio Euphoriaa', partner: 'Dainik Bhaskar',
+  venue: 'Bittan Market Ground, Bhopal, Madhya Pradesh', shortVenue: 'Bittan Market Ground, Bhopal', organiser: 'Studio Euphoriaa', partner: 'Announcing soon',
   expectedFootfall: '2,500–3,000', expectedWorkforce: 'approximately 150', artwork: null, photo: '/images/nucleya-enhanced.webp',
   artists: [{name:'Nucleya', role:'Headlining artist', image:'/images/nucleya-enhanced.webp'}, {name:'Stuvi Krishna', role:'Supporting artist', image:'/images/stuvi-enhanced.webp'}, {name:'Resident DJ', role:'Opening act · Bhopal', image:null}],
   start: '2026-12-31T18:00:00+05:30', end: '2027-01-01T02:00:00+05:30',
