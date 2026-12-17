@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{"redirects":[{"source":"/events/nucleya-live-bhopal","destination":"/events","permanent":true}],"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}

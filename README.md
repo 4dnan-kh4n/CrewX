@@ -26,10 +26,6 @@ The intended palette is black, charcoal, orange and white. Contact details, even
 
 The homepage uses GSAP ScrollTrigger for scroll-led photo scenes and section movement. Reduced-motion preferences turn off these effects. The event photographs are real reference assets; a 3D venue or cinematic fly-through has not yet been created.
 
-## Event configuration
+## Event and crew updates
 
-Edit `src/data/event.js` to update Nucleya's dates, schedule, status and available departments. Times include the `+05:30` offset. The event switches to an in-progress state at the planned start and awaits manual completion after its planned end. Set the status to `completed`, `cancelled` or `postponed` when confirmed.
-
-Recruitment is closed by default. After approval, set `status` to `recruitment-open`, set `recruitmentApproved` to `true`, and list approved department names in `availableDepartments`. The crew and sponsorship forms prepare an email in the visitor's mail app; there is no backend or automatic submission. The event hero uses labelled AI-generated concept artwork. A user-supplied Nucleya photo is included; official event artwork and the remaining artist photos are still needed.
-
-Run `npm test` for event timing and recruitment rules. The Vercel configuration rewrites direct event URLs to the React app.
+The events page currently has no listed opportunities. The crew enquiry form opens the visitor's email app; it does not automatically submit or save data. The Vercel configuration rewrites direct page URLs to the React app.
