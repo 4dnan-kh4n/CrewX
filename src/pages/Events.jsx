@@ -13,7 +13,7 @@ function CrewForm() {
   function submit(e) {
     e.preventDefault();
     const entries = [...new FormData(e.currentTarget).entries()].map(([key,value])=>`${key}: ${String(value).replace(/[\r\n]+/g,' ')}`);
-    window.location.href = `mailto:er.adnankh@gmail.com?subject=${encodeURIComponent('Join CrewX')}&body=${encodeURIComponent(entries.join('\n'))}`;
+    window.location.href = `mailto:support.crewx@gmail.com?subject=${encodeURIComponent('Join CrewX')}&body=${encodeURIComponent(entries.join('\n'))}`;
   }
   return <form className="enquiry-form" onSubmit={submit}><label>Full name<input name="Full name" required maxLength="120"/></label><label>Contact number<input name="Contact number" type="tel" required maxLength="30"/></label><label>Email address<input name="Email" type="email" required maxLength="160"/></label><label className="form-wide">Tell us about your event experience<textarea name="Experience" rows="4" maxLength="1500"/></label><p className="form-note">This opens your email app with your details. Please review and send the email to complete your enquiry.</p><button className="button" type="submit">Prepare crew enquiry <Arrow direction="upRight"/></button></form>;
 }

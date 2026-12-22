@@ -564,11 +564,11 @@ Bhopal, Madhya Pradesh, India
 
 Phone:
 
-+91 7225922802
+Contact by email
 
 Email:
 
-er.adnankh@gmail.com
+support.crewx@gmail.com
 
 Keep these contact details configurable pending final confirmation.
 
