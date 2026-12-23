@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { allFields, defaultContent, mergeContent } from '../content/defaults';
 import { useSiteContent } from '../content/SiteContent';
 import { supabase } from '../content/supabase';
+import { isAdminUsername } from '../content/adminAuth';
 import './admin.css';
 
 const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
@@ -70,11 +71,18 @@ export default function AdminPage() {
   async function login(event) {
     event.preventDefault(); setError(''); setBusy(true);
     try {
-      if (username.trim() !== 'amin@crewx' || !adminEmail) throw new Error('Invalid sign-in');
+      if (!isAdminUsername(username, adminEmail)) {
+        setError('Enter your admin email or CrewX username.');
+        return;
+      }
       const { error: authError } = await supabase.auth.signInWithPassword({ email:adminEmail, password });
-      if (authError) throw authError;
+      if (authError) {
+        const message = authError.code === 'invalid_credentials' ? 'The password is incorrect. Try the new password or use Forgot password.' : authError.code === 'email_not_confirmed' ? 'The admin email is not confirmed in Supabase.' : authError.status === 429 ? 'Too many sign-in attempts. Please wait a few minutes and try again.' : 'Sign-in is unavailable. Check your internet and try again.';
+        setError(message);
+        return;
+      }
       setPassword(''); await loadEditor();
-    } catch { setError('Could not sign in. Check your username, password and admin setup.'); }
+    } catch { setError('Could not connect to sign in. Check your internet and try again.'); }
     finally { setBusy(false); }
   }
   async function requestReset() {
@@ -100,7 +108,7 @@ export default function AdminPage() {
   async function logout() { if (dirty && !window.confirm('You have unpublished changes. Discard them and sign out?')) return; await supabase.auth.signOut(); setAuthorised(false); setDirty(false); setDraft(defaultContent); }
   if (!supabase || !adminEmail) return <main className="admin-login"><div className="admin-login-box"><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Admin setup needed</h1><p>Connect the website to Supabase before using the editor. Follow the setup steps in the project README.</p><Link to="/">Back to website</Link></div></main>;
   if (checking) return <main className="admin-login"><p>Checking your sign-in…</p></main>;
-  if (!authorised) return <main className="admin-login"><form className="admin-login-box" onSubmit={login}><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Website admin</h1><p>Sign in to manage your website.</p><label>Username<input autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} required /></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<button className="admin-primary" disabled={busy}>{busy ? 'Please wait…' : 'Sign in'}</button><button className="admin-reset-link" type="button" disabled={busy} onClick={requestReset}>Forgot password?</button><Link to="/">Back to website</Link></form></main>;
+  if (!authorised) return <main className="admin-login"><form className="admin-login-box" onSubmit={login}><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Website admin</h1><p>Sign in to manage your website.</p><label>Username or admin email<input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={e => setUsername(e.target.value)} required /></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<button className="admin-primary" disabled={busy}>{busy ? 'Please wait…' : 'Sign in'}</button><button className="admin-reset-link" type="button" disabled={busy} onClick={requestReset}>Forgot password?</button><Link to="/">Back to website</Link></form></main>;
   const sectionFields = allFields.filter(field => field.section === section);
   return <div className="admin-shell"><aside className="admin-sidebar"><Link to="/" className="admin-brand">crew<span>X</span><small>WEBSITE ADMIN</small></Link><p>Website sections</p><nav aria-label="Website sections">{sections.map(name => <button key={name} className={section === name ? 'active' : ''} onClick={() => { setSection(name); setMessage(''); }}>{name}</button>)}</nav><button className="admin-signout" onClick={logout}>Sign out</button></aside><main className="admin-main"><header className="admin-top"><div><span>Website content</span><h1>{section}</h1><p>{dirty ? 'You have unpublished changes.' : 'Changes are up to date.'}</p></div><div className="admin-actions"><Link to="/" target="_blank" rel="noopener noreferrer">View website ↗</Link><button type="button" className="admin-primary" disabled={!dirty || busy} onClick={publish}>{busy ? 'Publishing…' : 'Publish changes'}</button></div></header>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<div className="admin-panel"><h2>Content</h2><p>Edit the text, links and images in this section.</p>{sectionFields.map(field => field.type === 'image' ? <ImageField key={field.id} label={field.label} value={draft.values[field.id]} onChange={value => changeField(field.id,value)} onError={setError}/> : <label key={field.id}>{field.label}{field.type === 'text' && field.defaultValue.length > 75 ? <textarea rows="3" value={draft.values[field.id]} onChange={e => changeField(field.id,e.target.value)}/> : <input type={field.type === 'number' ? 'number' : 'text'} min={field.type === 'number' ? 0 : undefined} value={draft.values[field.id]} onChange={e => changeField(field.id,e.target.value)}/>}</label>)}</div>{section === '03 · Services' && <Collection kind="services" items={draft.services} onChange={items => changeList('services',items)} onError={setError}/ >}{section === 'Past events' && <Collection kind="pastEvents" items={draft.pastEvents} onChange={items => changeList('pastEvents',items)} onError={setError}/ >}{section === 'Upcoming events' && <Collection kind="upcomingEvents" items={draft.upcomingEvents} onChange={items => changeList('upcomingEvents',items)} onError={setError}/ >}</main></div>;
 }
