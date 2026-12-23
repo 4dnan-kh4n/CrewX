@@ -29,3 +29,15 @@ The homepage uses GSAP ScrollTrigger for scroll-led photo scenes and section mov
 ## Event and crew updates
 
 The events page currently has no listed opportunities. The crew enquiry form opens the visitor's email app; it does not automatically submit or save data. The Vercel configuration rewrites direct page URLs to the React app.
+# Website admin setup
+
+The editor needs a Supabase project. Until it is configured, the public site keeps using the content bundled with the website, and `/admin` shows a setup message. Edits are stored in Supabase and become public when **Publish changes** is selected.
+
+1. Create a Supabase project at https://supabase.com/. In its SQL Editor, run the complete `supabase/setup.sql` file.
+2. In **Authentication → Users**, create one email/password user for the site owner and confirm the email. Use an email address you control and set the password in the Supabase dashboard; never put it in source code or a `VITE_` variable. Copy the new user's UUID from the dashboard.
+3. In the SQL Editor run the final commented `insert into private.site_admins` statement in `supabase/setup.sql`, replacing the example UUID with the new user's UUID. Disable public sign-ups in Supabase Authentication settings. Only UUIDs in that private table may change website content or upload images.
+4. Copy `.env.example` to `.env.local`. Fill in the project URL and **publishable/anon** key from Supabase, and set `VITE_ADMIN_EMAIL` to the email used in step 2. Never use the secret/service-role key in a `VITE_` variable. The public admin username is `amin@crewx`; the configured email is used behind the scenes for Supabase authentication.
+5. For Vercel, add the same three variables under the project’s environment variables and redeploy. Open `/admin`, sign in, edit the sections, then select **Publish changes**.
+
+The editor supports website text, links, images, counts, and the service and event lists. Image uploads accept JPG, PNG and WebP up to 5 MB. Test the login, publishing, image upload and access policies in the configured Supabase project before relying on it. Change the initially shared password in Supabase before using the admin on a live site.
+

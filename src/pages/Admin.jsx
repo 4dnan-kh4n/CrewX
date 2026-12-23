@@ -1,0 +1,97 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { allFields, defaultContent, mergeContent } from '../content/defaults';
+import { useSiteContent } from '../content/SiteContent';
+import { supabase } from '../content/supabase';
+import './admin.css';
+
+const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
+const listLabels = { services:'Services', pastEvents:'Past event cards', upcomingEvents:'Upcoming event cards' };
+
+function ImageField({ label, value, onChange, onError }) {
+  const [uploading, setUploading] = useState(false);
+  async function upload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      onError('Choose a JPG, PNG or WebP image under 5 MB.'); event.target.value = ''; return;
+    }
+    setUploading(true); onError('');
+    try {
+      const extension = { 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp' }[file.type];
+      const path = `${crypto.randomUUID()}.${extension}`;
+      const { error } = await supabase.storage.from('website-images').upload(path, file, { contentType:file.type, upsert:false });
+      if (error) throw error;
+      onChange(supabase.storage.from('website-images').getPublicUrl(path).data.publicUrl);
+    } catch { onError('The image could not be uploaded. Check your connection and storage setup.'); }
+    finally { setUploading(false); event.target.value = ''; }
+  }
+  return <div className="admin-field"><label>{label}<input value={value || ''} onChange={event => onChange(event.target.value)} placeholder="Image address" /></label>{value && <img className="admin-image-preview" src={value} alt="" />}<label className="admin-upload">{uploading ? 'Uploading…' : 'Choose an image'}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={uploading}/></label></div>;
+}
+
+function Collection({ kind, items, onChange, onError }) {
+  const isService = kind === 'services';
+  const setItem = (index, key, value) => onChange(items.map((item,i) => i !== index ? item : isService ? item.map((part,j) => j === key ? value : part) : { ...item, [key]:value }));
+  function remove(index) { if (window.confirm('Remove this item? It will disappear when you publish.')) onChange(items.filter((_,i) => i !== index)); }
+  function add() { onChange([...items, isService ? ['', ''] : { name:'', location:'', date:'', image:'', alt:'', description:'', link:'' }]); }
+  return <section className="admin-collection"><div className="admin-collection-heading"><div><h2>{listLabels[kind]}</h2><p>Add, edit or remove items. Publish when you are ready.</p></div><button type="button" className="admin-secondary" onClick={add}>+ Add {isService ? 'service' : 'event'}</button></div>{items.length === 0 && <p className="admin-empty">No items yet. Use the add button to create one.</p>}{items.map((item,index) => <div className="admin-item" key={index}><div className="admin-item-heading"><strong>{(isService ? item[0] : item.name) || `New ${isService ? 'service' : 'event'}`}</strong><button type="button" className="admin-remove" onClick={() => remove(index)}>Remove</button></div><label>{isService ? 'Service name' : 'Event name'}<input value={isService ? item[0] : item.name} onChange={e => setItem(index,isService ? 0 : 'name',e.target.value)} /></label>{!isService && <><label>Location<input value={item.location || ''} onChange={e => setItem(index,'location',e.target.value)}/></label>{kind === 'upcomingEvents' && <><label>Date or time<input value={item.date || ''} onChange={e => setItem(index,'date',e.target.value)}/></label><label>Event link<input value={item.link || ''} onChange={e => setItem(index,'link',e.target.value)}/></label></>}<ImageField label="Event image" value={item.image} onChange={value => setItem(index,'image',value)} onError={onError}/><label>Image description<input value={item.alt || ''} onChange={e => setItem(index,'alt',e.target.value)}/></label></>}<label>Description<textarea rows="3" value={isService ? item[1] : item.description} onChange={e => setItem(index,isService ? 1 : 'description',e.target.value)}/></label></div>)}</section>;
+}
+
+export default function AdminPage() {
+  const { setContent } = useSiteContent();
+  const [checking, setChecking] = useState(Boolean(supabase));
+  const [authorised, setAuthorised] = useState(false);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [draft, setDraft] = useState(defaultContent);
+  const [section, setSection] = useState('Hero');
+  const [dirty, setDirty] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const sections = useMemo(() => [...new Set(allFields.map(field => field.section))], []);
+  async function loadEditor() {
+    const { data: allowed, error: permissionError } = await supabase.rpc('is_site_admin');
+    if (permissionError || !allowed) { await supabase.auth.signOut(); setAuthorised(false); setError('This account does not have admin access.'); return; }
+    const { data, error: readError } = await supabase.from('site_content').select('data').eq('id','published').maybeSingle();
+    if (readError) { setError('Could not load the saved website content. Check your connection and database setup.'); setAuthorised(false); return; }
+    setDraft(mergeContent(data?.data)); setDirty(false); setAuthorised(true);
+  }
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    supabase.auth.getSession().then(async ({data}) => { if (data.session && active) await loadEditor(); if (active) setChecking(false); });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    const warn = event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } };
+    window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
+  async function login(event) {
+    event.preventDefault(); setError(''); setBusy(true);
+    try {
+      if (username.trim() !== 'amin@crewx' || !adminEmail) throw new Error('Invalid sign-in');
+      const { error: authError } = await supabase.auth.signInWithPassword({ email:adminEmail, password });
+      if (authError) throw authError;
+      setPassword(''); await loadEditor();
+    } catch { setError('Could not sign in. Check your username, password and admin setup.'); }
+    finally { setBusy(false); }
+  }
+  function changeField(id, value) { setDraft(previous => ({ ...previous, values:{ ...previous.values, [id]:value } })); setDirty(true); setMessage(''); }
+  function changeList(kind, items) { setDraft(previous => ({ ...previous, [kind]:items })); setDirty(true); setMessage(''); }
+  async function publish() {
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const { error: saveError } = await supabase.from('site_content').upsert({ id:'published', data:draft, updated_at:new Date().toISOString() });
+      if (saveError) throw saveError;
+      setContent(mergeContent(draft)); setDirty(false); setMessage('Changes published. Visitors will see them when they load the website.');
+    } catch { setError('Changes were not published. Check your connection and admin access, then try again.'); }
+    finally { setBusy(false); }
+  }
+  async function logout() { if (dirty && !window.confirm('You have unpublished changes. Discard them and sign out?')) return; await supabase.auth.signOut(); setAuthorised(false); setDirty(false); setDraft(defaultContent); }
+  if (!supabase || !adminEmail) return <main className="admin-login"><div className="admin-login-box"><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Admin setup needed</h1><p>Connect the website to Supabase before using the editor. Follow the setup steps in the project README.</p><Link to="/">Back to website</Link></div></main>;
+  if (checking) return <main className="admin-login"><p>Checking your sign-in…</p></main>;
+  if (!authorised) return <main className="admin-login"><form className="admin-login-box" onSubmit={login}><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Website admin</h1><p>Sign in to manage your website.</p><label>Username<input autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} required /></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>{error && <p className="admin-error" role="alert">{error}</p>}<button className="admin-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button><Link to="/">Back to website</Link></form></main>;
+  const sectionFields = allFields.filter(field => field.section === section);
+  return <div className="admin-shell"><aside className="admin-sidebar"><Link to="/" className="admin-brand">crew<span>X</span><small>WEBSITE ADMIN</small></Link><p>Website sections</p><nav aria-label="Website sections">{sections.map(name => <button key={name} className={section === name ? 'active' : ''} onClick={() => { setSection(name); setMessage(''); }}>{name}</button>)}</nav><button className="admin-signout" onClick={logout}>Sign out</button></aside><main className="admin-main"><header className="admin-top"><div><span>Website content</span><h1>{section}</h1><p>{dirty ? 'You have unpublished changes.' : 'Changes are up to date.'}</p></div><div className="admin-actions"><Link to="/" target="_blank" rel="noopener noreferrer">View website ↗</Link><button type="button" className="admin-primary" disabled={!dirty || busy} onClick={publish}>{busy ? 'Publishing…' : 'Publish changes'}</button></div></header>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<div className="admin-panel"><h2>Content</h2><p>Edit the text, links and images in this section.</p>{sectionFields.map(field => field.type === 'image' ? <ImageField key={field.id} label={field.label} value={draft.values[field.id]} onChange={value => changeField(field.id,value)} onError={setError}/> : <label key={field.id}>{field.label}{field.type === 'text' && field.defaultValue.length > 75 ? <textarea rows="3" value={draft.values[field.id]} onChange={e => changeField(field.id,e.target.value)}/> : <input type={field.type === 'number' ? 'number' : 'text'} min={field.type === 'number' ? 0 : undefined} value={draft.values[field.id]} onChange={e => changeField(field.id,e.target.value)}/>}</label>)}</div>{section === '03 · Services' && <Collection kind="services" items={draft.services} onChange={items => changeList('services',items)} onError={setError}/ >}{section === 'Past events' && <Collection kind="pastEvents" items={draft.pastEvents} onChange={items => changeList('pastEvents',items)} onError={setError}/ >}{section === 'Upcoming events' && <Collection kind="upcomingEvents" items={draft.upcomingEvents} onChange={items => changeList('upcomingEvents',items)} onError={setError}/ >}</main></div>;
+}

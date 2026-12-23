@@ -1,0 +1,1318 @@
+[
+  {
+    "id": "field_0001",
+    "section": "Brand",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#top"
+  },
+  {
+    "id": "field_0002",
+    "section": "Brand",
+    "label": "crew",
+    "type": "text",
+    "defaultValue": "crew"
+  },
+  {
+    "id": "field_0003",
+    "section": "Brand",
+    "label": "X",
+    "type": "text",
+    "defaultValue": "X"
+  },
+  {
+    "id": "field_0004",
+    "section": "Brand",
+    "label": "WORKFORCE SOLUTION",
+    "type": "text",
+    "defaultValue": "WORKFORCE SOLUTION"
+  },
+  {
+    "id": "field_0005",
+    "section": "Story labels",
+    "label": "THE CREW STORY",
+    "type": "text",
+    "defaultValue": " THE CREW STORY"
+  },
+  {
+    "id": "field_0006",
+    "section": "Story labels",
+    "label": "CREWX · BEHIND THE SCENES",
+    "type": "text",
+    "defaultValue": "CREWX · BEHIND THE SCENES"
+  },
+  {
+    "id": "field_0007",
+    "section": "Story labels",
+    "label": "KEEP SCROLLING",
+    "type": "text",
+    "defaultValue": "KEEP SCROLLING "
+  },
+  {
+    "id": "field_0008",
+    "section": "Website",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#story"
+  },
+  {
+    "id": "field_0009",
+    "section": "Website",
+    "label": "Skip to the story",
+    "type": "text",
+    "defaultValue": "Skip to the story"
+  },
+  {
+    "id": "field_0010",
+    "section": "Navigation",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#story"
+  },
+  {
+    "id": "field_0011",
+    "section": "Navigation",
+    "label": "Our story",
+    "type": "text",
+    "defaultValue": "Our story"
+  },
+  {
+    "id": "field_0012",
+    "section": "Navigation",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#services"
+  },
+  {
+    "id": "field_0013",
+    "section": "Navigation",
+    "label": "What we do",
+    "type": "text",
+    "defaultValue": "What we do"
+  },
+  {
+    "id": "field_0014",
+    "section": "Navigation",
+    "label": "Events",
+    "type": "text",
+    "defaultValue": "Events"
+  },
+  {
+    "id": "field_0015",
+    "section": "Navigation",
+    "label": "Upcoming events",
+    "type": "text",
+    "defaultValue": "Upcoming events"
+  },
+  {
+    "id": "field_0016",
+    "section": "Navigation",
+    "label": "Past events",
+    "type": "text",
+    "defaultValue": "Past events"
+  },
+  {
+    "id": "field_0017",
+    "section": "Navigation",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#experience"
+  },
+  {
+    "id": "field_0018",
+    "section": "Navigation",
+    "label": "Our experience",
+    "type": "text",
+    "defaultValue": "Our experience"
+  },
+  {
+    "id": "field_0019",
+    "section": "Navigation",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#contact"
+  },
+  {
+    "id": "field_0020",
+    "section": "Navigation",
+    "label": "Contact",
+    "type": "text",
+    "defaultValue": "Contact"
+  },
+  {
+    "id": "field_0021",
+    "section": "Navigation",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "mailto:support.crewx@gmail.com"
+  },
+  {
+    "id": "field_0022",
+    "section": "Navigation",
+    "label": "Hire our crew",
+    "type": "text",
+    "defaultValue": "Hire our crew "
+  },
+  {
+    "id": "field_0023",
+    "section": "Story introduction",
+    "label": "Before the lights turn on.",
+    "type": "text",
+    "defaultValue": "Before the lights turn on."
+  },
+  {
+    "id": "field_0024",
+    "section": "Story introduction",
+    "label": "Before the first guest arrives.",
+    "type": "text",
+    "defaultValue": "Before the first guest arrives."
+  },
+  {
+    "id": "field_0025",
+    "section": "Story introduction",
+    "label": "There is a",
+    "type": "text",
+    "defaultValue": "There is a "
+  },
+  {
+    "id": "field_0026",
+    "section": "Story introduction",
+    "label": "crew.",
+    "type": "text",
+    "defaultValue": "crew."
+  },
+  {
+    "id": "field_0027",
+    "section": "Story introduction",
+    "label": "CrewX Workforce Solution (CWS) is an event staffing team based in Bhopal",
+    "type": "text",
+    "defaultValue": "CrewX Workforce Solution (CWS) is an event staffing team based in Bhopal. We bring crew and volunteers together for concerts, corporate events, weddings and more across Madhya Pradesh."
+  },
+  {
+    "id": "field_0028",
+    "section": "Story introduction",
+    "label": "THIS IS THEIR STORY",
+    "type": "text",
+    "defaultValue": "THIS IS THEIR STORY "
+  },
+  {
+    "id": "field_0029",
+    "section": "01 · The plan",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/hero-experience-optimized.webp"
+  },
+  {
+    "id": "field_0030",
+    "section": "01 · The plan",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "Crew member at an outdoor concert venue"
+  },
+  {
+    "id": "field_0031",
+    "section": "01 · The plan",
+    "label": "First, there is",
+    "type": "text",
+    "defaultValue": "First, there is"
+  },
+  {
+    "id": "field_0032",
+    "section": "01 · The plan",
+    "label": "a plan.",
+    "type": "text",
+    "defaultValue": "a plan."
+  },
+  {
+    "id": "field_0033",
+    "section": "01 · The plan",
+    "label": "Every event starts with an idea. A concert, a wedding or a company event",
+    "type": "text",
+    "defaultValue": "Every event starts with an idea. A concert, a wedding or a company event. Then comes the big question: who will make it happen?"
+  },
+  {
+    "id": "field_0034",
+    "section": "01 · The plan",
+    "label": "That is where CrewX comes in.",
+    "type": "text",
+    "defaultValue": "That is where CrewX comes in."
+  },
+  {
+    "id": "field_0035",
+    "section": "02 · The team",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/hero-join-optimized.webp"
+  },
+  {
+    "id": "field_0036",
+    "section": "02 · The team",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "Event crew standing together at a venue"
+  },
+  {
+    "id": "field_0037",
+    "section": "02 · The team",
+    "label": "We bring the",
+    "type": "text",
+    "defaultValue": "We bring the"
+  },
+  {
+    "id": "field_0038",
+    "section": "02 · The team",
+    "label": "team together.",
+    "type": "text",
+    "defaultValue": "team together."
+  },
+  {
+    "id": "field_0039",
+    "section": "02 · The team",
+    "label": "Tell us your event date, place and what you need. We find the right peop",
+    "type": "text",
+    "defaultValue": "Tell us your event date, place and what you need. We find the right people, explain the work and get them ready."
+  },
+  {
+    "id": "field_0040",
+    "section": "02 · The team",
+    "label": "From Bhopal to Indore and across Madhya Pradesh, we are ready to help.",
+    "type": "text",
+    "defaultValue": "From Bhopal to Indore and across Madhya Pradesh, we are ready to help."
+  },
+  {
+    "id": "field_0041",
+    "section": "03 · Services",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/services-event-gear-optimized.webp"
+  },
+  {
+    "id": "field_0042",
+    "section": "03 · Services",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "AI-edited backstage scene with two people working, radios and event equipment"
+  },
+  {
+    "id": "field_0043",
+    "section": "03 · Services",
+    "label": "EVERY ROLE MATTERS",
+    "type": "text",
+    "defaultValue": " EVERY ROLE MATTERS"
+  },
+  {
+    "id": "field_0044",
+    "section": "03 · Services",
+    "label": "There is a job",
+    "type": "text",
+    "defaultValue": "There is a job"
+  },
+  {
+    "id": "field_0045",
+    "section": "03 · Services",
+    "label": "for every crew.",
+    "type": "text",
+    "defaultValue": "for every crew."
+  },
+  {
+    "id": "field_0046",
+    "section": "03 · Services",
+    "label": "Every event is different. Choose a role to see how we can help.",
+    "type": "text",
+    "defaultValue": "Every event is different. Choose a role to see how we can help."
+  },
+  {
+    "id": "field_0047",
+    "section": "04 · Behind the scenes",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/gallery-2-optimized.webp"
+  },
+  {
+    "id": "field_0048",
+    "section": "04 · Behind the scenes",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "Two people together at an event"
+  },
+  {
+    "id": "field_0049",
+    "section": "04 · Behind the scenes",
+    "label": "Behind the scenes,",
+    "type": "text",
+    "defaultValue": "Behind the scenes,"
+  },
+  {
+    "id": "field_0050",
+    "section": "04 · Behind the scenes",
+    "label": "we get to work.",
+    "type": "text",
+    "defaultValue": "we get to work."
+  },
+  {
+    "id": "field_0051",
+    "section": "04 · Behind the scenes",
+    "label": "From backstage to the front gate, our people work as one team. We help w",
+    "type": "text",
+    "defaultValue": "From backstage to the front gate, our people work as one team. We help with setup, food, tickets, guests and everything in between."
+  },
+  {
+    "id": "field_0052",
+    "section": "04 · Behind the scenes",
+    "label": "We stay in touch with you as the day unfolds.",
+    "type": "text",
+    "defaultValue": "We stay in touch with you as the day unfolds."
+  },
+  {
+    "id": "field_0053",
+    "section": "05 · The event",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/showtime-optimized.webp"
+  },
+  {
+    "id": "field_0054",
+    "section": "05 · The event",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "AI-enhanced concert scene with performers under a spotlight"
+  },
+  {
+    "id": "field_0055",
+    "section": "05 · The event",
+    "label": "Then the lights",
+    "type": "text",
+    "defaultValue": "Then the lights"
+  },
+  {
+    "id": "field_0056",
+    "section": "05 · The event",
+    "label": "come on.",
+    "type": "text",
+    "defaultValue": "come on."
+  },
+  {
+    "id": "field_0057",
+    "section": "05 · The event",
+    "label": "The doors open. The music starts. Your guests arrive. While they enjoy t",
+    "type": "text",
+    "defaultValue": "The doors open. The music starts. Your guests arrive. While they enjoy the moment, we are there to help things run smoothly."
+  },
+  {
+    "id": "field_0058",
+    "section": "06 · Our experience",
+    "label": "MOMENTS WE HAVE SHARED",
+    "type": "text",
+    "defaultValue": " MOMENTS WE HAVE SHARED"
+  },
+  {
+    "id": "field_0059",
+    "section": "06 · Our experience",
+    "label": "Moments",
+    "type": "text",
+    "defaultValue": "Moments"
+  },
+  {
+    "id": "field_0060",
+    "section": "06 · Our experience",
+    "label": "we know.",
+    "type": "text",
+    "defaultValue": "we know."
+  },
+  {
+    "id": "field_0061",
+    "section": "06 · Our experience",
+    "label": "Our team and leaders have worked with other event companies on concerts ",
+    "type": "text",
+    "defaultValue": "Our team and leaders have worked with other event companies on concerts and events. Each one has taught us the value of a good crew."
+  },
+  {
+    "id": "field_0062",
+    "section": "06 · Our experience",
+    "label": "THE EVENTS BEHIND THE EXPERIENCE",
+    "type": "text",
+    "defaultValue": "THE EVENTS BEHIND THE EXPERIENCE"
+  },
+  {
+    "id": "field_0063",
+    "section": "06 · Our experience",
+    "label": "See the moments and the work our team has been part of.",
+    "type": "text",
+    "defaultValue": "See the moments and the work our team has been part of."
+  },
+  {
+    "id": "field_0064",
+    "section": "06 · Our experience",
+    "label": "Explore past events",
+    "type": "text",
+    "defaultValue": "Explore past events "
+  },
+  {
+    "id": "field_0065",
+    "section": "06 · Our experience",
+    "label": "Our team's experience also includes",
+    "type": "text",
+    "defaultValue": "Our team's experience also includes "
+  },
+  {
+    "id": "field_0066",
+    "section": "06 · Our experience",
+    "label": "Diljit Dosanjh Live",
+    "type": "text",
+    "defaultValue": "Diljit Dosanjh Live"
+  },
+  {
+    "id": "field_0067",
+    "section": "06 · Our experience",
+    "label": "and",
+    "type": "text",
+    "defaultValue": " and "
+  },
+  {
+    "id": "field_0068",
+    "section": "06 · Our experience",
+    "label": "Anuv Jain Live",
+    "type": "text",
+    "defaultValue": "Anuv Jain Live"
+  },
+  {
+    "id": "field_0069",
+    "section": "06 · Our experience",
+    "label": "in Indore. We have worked with teams from BMS Live, AtomX and Buzz Event",
+    "type": "text",
+    "defaultValue": " in Indore. We have worked with teams from BMS Live, AtomX and Buzz Events."
+  },
+  {
+    "id": "field_0070",
+    "section": "06 · Our experience",
+    "label": "These are experiences of our team and leaders, including work with other",
+    "type": "text",
+    "defaultValue": "These are experiences of our team and leaders, including work with other companies. They are not presented as events run by CrewX on its own."
+  },
+  {
+    "id": "field_0071",
+    "section": "Our crew and reach",
+    "label": "OUR CREW, OUR REACH",
+    "type": "text",
+    "defaultValue": "OUR CREW, OUR REACH"
+  },
+  {
+    "id": "field_0072",
+    "section": "Our crew and reach",
+    "label": "Together, we",
+    "type": "text",
+    "defaultValue": "Together, we"
+  },
+  {
+    "id": "field_0073",
+    "section": "Our crew and reach",
+    "label": "go further.",
+    "type": "text",
+    "defaultValue": "go further."
+  },
+  {
+    "id": "field_0074",
+    "section": "Our crew and reach",
+    "label": "More people, more places and more events brought to life.",
+    "type": "text",
+    "defaultValue": "More people, more places and more events brought to life."
+  },
+  {
+    "id": "field_0075",
+    "section": "Our crew and reach",
+    "label": "Join our volunteer community on WhatsApp",
+    "type": "text",
+    "defaultValue": "Join our volunteer community on WhatsApp "
+  },
+  {
+    "id": "field_0076",
+    "section": "Our crew and reach",
+    "label": "volunteers in our community",
+    "type": "text",
+    "defaultValue": "volunteers in our community"
+  },
+  {
+    "id": "field_0077",
+    "section": "Our crew and reach",
+    "label": "districts served across Madhya Pradesh",
+    "type": "text",
+    "defaultValue": "districts served across Madhya Pradesh"
+  },
+  {
+    "id": "field_0078",
+    "section": "Our crew and reach",
+    "label": "happy clients",
+    "type": "text",
+    "defaultValue": "happy clients"
+  },
+  {
+    "id": "field_0079",
+    "section": "07 · The people",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/event-crew-optimized.webp"
+  },
+  {
+    "id": "field_0080",
+    "section": "07 · The people",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "Event crew gathered together at a venue"
+  },
+  {
+    "id": "field_0081",
+    "section": "07 · The people",
+    "label": "The best part?",
+    "type": "text",
+    "defaultValue": "The best part?"
+  },
+  {
+    "id": "field_0082",
+    "section": "07 · The people",
+    "label": "The people.",
+    "type": "text",
+    "defaultValue": "The people."
+  },
+  {
+    "id": "field_0083",
+    "section": "07 · The people",
+    "label": "A good crew looks out for one another. We believe in showing up, working",
+    "type": "text",
+    "defaultValue": "A good crew looks out for one another. We believe in showing up, working together and helping wherever we are needed."
+  },
+  {
+    "id": "field_0084",
+    "section": "Our people",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/gallery-5-optimized.webp"
+  },
+  {
+    "id": "field_0085",
+    "section": "Our people",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "Team taking a group photo"
+  },
+  {
+    "id": "field_0086",
+    "section": "Our people",
+    "label": "THE PEOPLE BEHIND THE MOMENT",
+    "type": "text",
+    "defaultValue": "THE PEOPLE BEHIND THE MOMENT"
+  },
+  {
+    "id": "field_0087",
+    "section": "Our people",
+    "label": "Different events.",
+    "type": "text",
+    "defaultValue": "Different events."
+  },
+  {
+    "id": "field_0088",
+    "section": "Our people",
+    "label": "One team.",
+    "type": "text",
+    "defaultValue": "One team."
+  },
+  {
+    "id": "field_0089",
+    "section": "Our people",
+    "label": "Every event brings new people, new places and new challenges. Our crew c",
+    "type": "text",
+    "defaultValue": "Every event brings new people, new places and new challenges. Our crew comes together to help with the work, support each other and keep the day moving."
+  },
+  {
+    "id": "field_0090",
+    "section": "Our people",
+    "label": "From the first setup to the final pack-up, we are proud to be part of th",
+    "type": "text",
+    "defaultValue": "From the first setup to the final pack-up, we are proud to be part of the team behind the moment."
+  },
+  {
+    "id": "field_0091",
+    "section": "Our people",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#contact"
+  },
+  {
+    "id": "field_0092",
+    "section": "Our people",
+    "label": "Work with our crew",
+    "type": "text",
+    "defaultValue": "Work with our crew "
+  },
+  {
+    "id": "field_0093",
+    "section": "08 · Founder",
+    "label": "THE PERSON BEHIND CREWX",
+    "type": "text",
+    "defaultValue": " THE PERSON BEHIND CREWX"
+  },
+  {
+    "id": "field_0094",
+    "section": "08 · Founder",
+    "label": "The founder’s",
+    "type": "text",
+    "defaultValue": "The founder’s"
+  },
+  {
+    "id": "field_0095",
+    "section": "08 · Founder",
+    "label": "message.",
+    "type": "text",
+    "defaultValue": "message."
+  },
+  {
+    "id": "field_0096",
+    "section": "08 · Founder",
+    "label": "“I started CrewX because I believe every great event begins with a great",
+    "type": "text",
+    "defaultValue": "“I started CrewX because I believe every great event begins with a great team."
+  },
+  {
+    "id": "field_0097",
+    "section": "08 · Founder",
+    "label": "To event organisers: we are here to listen, find the right people and st",
+    "type": "text",
+    "defaultValue": "To event organisers: we are here to listen, find the right people and stand with you from start to finish."
+  },
+  {
+    "id": "field_0098",
+    "section": "08 · Founder",
+    "label": "To our volunteers: thank you for bringing your energy and hard work to e",
+    "type": "text",
+    "defaultValue": "To our volunteers: thank you for bringing your energy and hard work to every event. CrewX is a place to learn, grow and be part of something special.”"
+  },
+  {
+    "id": "field_0099",
+    "section": "08 · Founder",
+    "label": "Adnan Khan",
+    "type": "text",
+    "defaultValue": "Adnan Khan"
+  },
+  {
+    "id": "field_0100",
+    "section": "08 · Founder",
+    "label": "Founder, CrewX",
+    "type": "text",
+    "defaultValue": "Founder, CrewX"
+  },
+  {
+    "id": "field_0101",
+    "section": "08 · Founder",
+    "label": "Image",
+    "type": "image",
+    "defaultValue": "/images/founder-optimized.webp"
+  },
+  {
+    "id": "field_0102",
+    "section": "08 · Founder",
+    "label": "Image description",
+    "type": "text",
+    "defaultValue": "Adnan Khan, founder of CrewX"
+  },
+  {
+    "id": "field_0103",
+    "section": "Contact",
+    "label": "YOUR STORY STARTS HERE",
+    "type": "text",
+    "defaultValue": "YOUR STORY STARTS HERE"
+  },
+  {
+    "id": "field_0104",
+    "section": "Contact",
+    "label": "Let's make your",
+    "type": "text",
+    "defaultValue": "Let's make your"
+  },
+  {
+    "id": "field_0105",
+    "section": "Contact",
+    "label": "event happen.",
+    "type": "text",
+    "defaultValue": "event happen."
+  },
+  {
+    "id": "field_0106",
+    "section": "Contact",
+    "label": "Planning an event? Tell us what you need. We would love to help.",
+    "type": "text",
+    "defaultValue": "Planning an event? Tell us what you need. We would love to help."
+  },
+  {
+    "id": "field_0107",
+    "section": "Contact",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "mailto:support.crewx@gmail.com"
+  },
+  {
+    "id": "field_0108",
+    "section": "Contact",
+    "label": "Email our team",
+    "type": "text",
+    "defaultValue": "Email our team "
+  },
+  {
+    "id": "field_0109",
+    "section": "Contact",
+    "label": "Based in Bhopal.",
+    "type": "text",
+    "defaultValue": "Based in Bhopal."
+  },
+  {
+    "id": "field_0110",
+    "section": "Contact",
+    "label": "Working across Madhya Pradesh.",
+    "type": "text",
+    "defaultValue": "Working across Madhya Pradesh."
+  },
+  {
+    "id": "field_0111",
+    "section": "Contact",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "mailto:support.crewx@gmail.com"
+  },
+  {
+    "id": "field_0112",
+    "section": "Contact",
+    "label": "support.crewx@gmail.com",
+    "type": "text",
+    "defaultValue": "support.crewx@gmail.com "
+  },
+  {
+    "id": "field_0113",
+    "section": "Contact",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "https://www.instagram.com/team.crewx/"
+  },
+  {
+    "id": "field_0114",
+    "section": "Contact",
+    "label": "Instagram",
+    "type": "text",
+    "defaultValue": "Instagram "
+  },
+  {
+    "id": "field_0115",
+    "section": "Footer",
+    "label": "Behind every great event,",
+    "type": "text",
+    "defaultValue": "Behind every great event,"
+  },
+  {
+    "id": "field_0116",
+    "section": "Footer",
+    "label": "there's a great crew.",
+    "type": "text",
+    "defaultValue": "there's a great crew."
+  },
+  {
+    "id": "field_0117",
+    "section": "Footer",
+    "label": "Event crew and on-ground support for the people who make events happen.",
+    "type": "text",
+    "defaultValue": "Event crew and on-ground support for the people who make events happen."
+  },
+  {
+    "id": "field_0118",
+    "section": "Footer",
+    "label": "Explore",
+    "type": "text",
+    "defaultValue": "Explore"
+  },
+  {
+    "id": "field_0119",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#story"
+  },
+  {
+    "id": "field_0120",
+    "section": "Footer",
+    "label": "Our story",
+    "type": "text",
+    "defaultValue": "Our story"
+  },
+  {
+    "id": "field_0121",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#services"
+  },
+  {
+    "id": "field_0122",
+    "section": "Footer",
+    "label": "What we do",
+    "type": "text",
+    "defaultValue": "What we do"
+  },
+  {
+    "id": "field_0123",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#experience"
+  },
+  {
+    "id": "field_0124",
+    "section": "Footer",
+    "label": "Our experience",
+    "type": "text",
+    "defaultValue": "Our experience"
+  },
+  {
+    "id": "field_0125",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#contact"
+  },
+  {
+    "id": "field_0126",
+    "section": "Footer",
+    "label": "Contact us",
+    "type": "text",
+    "defaultValue": "Contact us"
+  },
+  {
+    "id": "field_0127",
+    "section": "Footer",
+    "label": "Volunteer WhatsApp community",
+    "type": "text",
+    "defaultValue": "Volunteer WhatsApp community "
+  },
+  {
+    "id": "field_0128",
+    "section": "Footer",
+    "label": "Our services",
+    "type": "text",
+    "defaultValue": "Our services"
+  },
+  {
+    "id": "field_0129",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#services"
+  },
+  {
+    "id": "field_0130",
+    "section": "Footer",
+    "label": "Crew & volunteers",
+    "type": "text",
+    "defaultValue": "Crew & volunteers"
+  },
+  {
+    "id": "field_0131",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#services"
+  },
+  {
+    "id": "field_0132",
+    "section": "Footer",
+    "label": "Stage & production",
+    "type": "text",
+    "defaultValue": "Stage & production"
+  },
+  {
+    "id": "field_0133",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#services"
+  },
+  {
+    "id": "field_0134",
+    "section": "Footer",
+    "label": "Tickets & guest care",
+    "type": "text",
+    "defaultValue": "Tickets & guest care"
+  },
+  {
+    "id": "field_0135",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#services"
+  },
+  {
+    "id": "field_0136",
+    "section": "Footer",
+    "label": "Food & event support",
+    "type": "text",
+    "defaultValue": "Food & event support"
+  },
+  {
+    "id": "field_0137",
+    "section": "Footer",
+    "label": "Get in touch",
+    "type": "text",
+    "defaultValue": "Get in touch"
+  },
+  {
+    "id": "field_0138",
+    "section": "Footer",
+    "label": "Bhopal, Madhya Pradesh",
+    "type": "text",
+    "defaultValue": "Bhopal, Madhya Pradesh"
+  },
+  {
+    "id": "field_0139",
+    "section": "Footer",
+    "label": "Serving across Madhya Pradesh",
+    "type": "text",
+    "defaultValue": "Serving across Madhya Pradesh"
+  },
+  {
+    "id": "field_0140",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "mailto:support.crewx@gmail.com"
+  },
+  {
+    "id": "field_0141",
+    "section": "Footer",
+    "label": "support.crewx@gmail.com",
+    "type": "text",
+    "defaultValue": "support.crewx@gmail.com "
+  },
+  {
+    "id": "field_0142",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "https://www.instagram.com/team.crewx/"
+  },
+  {
+    "id": "field_0143",
+    "section": "Footer",
+    "label": "Instagram",
+    "type": "text",
+    "defaultValue": "Instagram "
+  },
+  {
+    "id": "field_0144",
+    "section": "Footer",
+    "label": "crew",
+    "type": "text",
+    "defaultValue": "crew"
+  },
+  {
+    "id": "field_0145",
+    "section": "Footer",
+    "label": "X",
+    "type": "text",
+    "defaultValue": "X"
+  },
+  {
+    "id": "field_0146",
+    "section": "Footer",
+    "label": "CREWX WORKFORCE SOLUTION",
+    "type": "text",
+    "defaultValue": " CREWX WORKFORCE SOLUTION"
+  },
+  {
+    "id": "field_0147",
+    "section": "Footer",
+    "label": "POWERING EVENTS. EMPOWERING PEOPLE.",
+    "type": "text",
+    "defaultValue": "POWERING EVENTS. EMPOWERING PEOPLE."
+  },
+  {
+    "id": "field_0148",
+    "section": "Footer",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "#top"
+  },
+  {
+    "id": "field_0149",
+    "section": "Footer",
+    "label": "Back to top",
+    "type": "text",
+    "defaultValue": "Back to top "
+  },
+  {
+    "id": "field_0150",
+    "section": "Event navigation",
+    "label": "crew",
+    "type": "text",
+    "defaultValue": "crew"
+  },
+  {
+    "id": "field_0151",
+    "section": "Event navigation",
+    "label": "X",
+    "type": "text",
+    "defaultValue": "X"
+  },
+  {
+    "id": "field_0152",
+    "section": "Event navigation",
+    "label": "WORKFORCE SOLUTION",
+    "type": "text",
+    "defaultValue": "WORKFORCE SOLUTION"
+  },
+  {
+    "id": "field_0153",
+    "section": "Event navigation",
+    "label": "Events",
+    "type": "text",
+    "defaultValue": "Events"
+  },
+  {
+    "id": "field_0154",
+    "section": "Event navigation",
+    "label": "Back to story",
+    "type": "text",
+    "defaultValue": " Back to story"
+  },
+  {
+    "id": "field_0155",
+    "section": "Event footer",
+    "label": "crew",
+    "type": "text",
+    "defaultValue": "crew"
+  },
+  {
+    "id": "field_0156",
+    "section": "Event footer",
+    "label": "X",
+    "type": "text",
+    "defaultValue": "X"
+  },
+  {
+    "id": "field_0157",
+    "section": "Event footer",
+    "label": "WORKFORCE SOLUTION",
+    "type": "text",
+    "defaultValue": "WORKFORCE SOLUTION"
+  },
+  {
+    "id": "field_0158",
+    "section": "Event footer",
+    "label": "Behind every great event, there's a great crew.",
+    "type": "text",
+    "defaultValue": "Behind every great event, there's a great crew."
+  },
+  {
+    "id": "field_0159",
+    "section": "Event footer",
+    "label": "Events",
+    "type": "text",
+    "defaultValue": "Events"
+  },
+  {
+    "id": "field_0160",
+    "section": "Event footer",
+    "label": "Back to home",
+    "type": "text",
+    "defaultValue": "Back to home "
+  },
+  {
+    "id": "field_0161",
+    "section": "Event footer",
+    "label": "CrewX Workforce Solution · Bhopal",
+    "type": "text",
+    "defaultValue": " CrewX Workforce Solution · Bhopal"
+  },
+  {
+    "id": "field_0162",
+    "section": "Event navigation",
+    "label": "Upcoming events",
+    "type": "text",
+    "defaultValue": "Upcoming events"
+  },
+  {
+    "id": "field_0163",
+    "section": "Event navigation",
+    "label": "Past events",
+    "type": "text",
+    "defaultValue": "Past events"
+  },
+  {
+    "id": "field_0164",
+    "section": "Join CrewX",
+    "label": "Full name",
+    "type": "text",
+    "defaultValue": "Full name"
+  },
+  {
+    "id": "field_0165",
+    "section": "Join CrewX",
+    "label": "Contact number",
+    "type": "text",
+    "defaultValue": "Contact number"
+  },
+  {
+    "id": "field_0166",
+    "section": "Join CrewX",
+    "label": "Email address",
+    "type": "text",
+    "defaultValue": "Email address"
+  },
+  {
+    "id": "field_0167",
+    "section": "Join CrewX",
+    "label": "Tell us about your event experience",
+    "type": "text",
+    "defaultValue": "Tell us about your event experience"
+  },
+  {
+    "id": "field_0168",
+    "section": "Join CrewX",
+    "label": "This opens your email app with your details. Please review and send the ",
+    "type": "text",
+    "defaultValue": "This opens your email app with your details. Please review and send the email to complete your enquiry."
+  },
+  {
+    "id": "field_0169",
+    "section": "Join CrewX",
+    "label": "Prepare crew enquiry",
+    "type": "text",
+    "defaultValue": "Prepare crew enquiry "
+  },
+  {
+    "id": "field_0170",
+    "section": "Upcoming events",
+    "label": "CREWX EXPERIENCES",
+    "type": "text",
+    "defaultValue": "CREWX EXPERIENCES"
+  },
+  {
+    "id": "field_0171",
+    "section": "Upcoming events",
+    "label": "Events &",
+    "type": "text",
+    "defaultValue": "Events &"
+  },
+  {
+    "id": "field_0172",
+    "section": "Upcoming events",
+    "label": "opportunities.",
+    "type": "text",
+    "defaultValue": "opportunities."
+  },
+  {
+    "id": "field_0173",
+    "section": "Upcoming events",
+    "label": "There are no event opportunities listed right now. Join our crew network",
+    "type": "text",
+    "defaultValue": "There are no event opportunities listed right now. Join our crew network to stay connected."
+  },
+  {
+    "id": "field_0174",
+    "section": "Upcoming events",
+    "label": "Join CrewX",
+    "type": "text",
+    "defaultValue": "Join CrewX "
+  },
+  {
+    "id": "field_0175",
+    "section": "Past events",
+    "label": "THE WORK BEHIND THE MOMENTS",
+    "type": "text",
+    "defaultValue": "THE WORK BEHIND THE MOMENTS"
+  },
+  {
+    "id": "field_0176",
+    "section": "Past events",
+    "label": "Events we have",
+    "type": "text",
+    "defaultValue": "Events we have"
+  },
+  {
+    "id": "field_0177",
+    "section": "Past events",
+    "label": "been part of.",
+    "type": "text",
+    "defaultValue": "been part of."
+  },
+  {
+    "id": "field_0178",
+    "section": "Past events",
+    "label": "From concerts to celebrations, our team has helped make events happen. H",
+    "type": "text",
+    "defaultValue": "From concerts to celebrations, our team has helped make events happen. Here are a few moments from our work."
+  },
+  {
+    "id": "field_0179",
+    "section": "Past events",
+    "label": "These are experiences of our team and leaders, including work with other",
+    "type": "text",
+    "defaultValue": "These are experiences of our team and leaders, including work with other companies. They are not presented as events run by CrewX on its own."
+  },
+  {
+    "id": "field_0180",
+    "section": "Past events",
+    "label": "Planning an event? Let’s bring the right people together.",
+    "type": "text",
+    "defaultValue": "Planning an event? Let’s bring the right people together."
+  },
+  {
+    "id": "field_0181",
+    "section": "Past events",
+    "label": "Link destination",
+    "type": "link",
+    "defaultValue": "mailto:support.crewx@gmail.com"
+  },
+  {
+    "id": "field_0182",
+    "section": "Past events",
+    "label": "Talk to our team",
+    "type": "text",
+    "defaultValue": "Talk to our team "
+  },
+  {
+    "id": "field_0183",
+    "section": "Join CrewX",
+    "label": "JOIN THE CREW",
+    "type": "text",
+    "defaultValue": "JOIN THE CREW"
+  },
+  {
+    "id": "field_0184",
+    "section": "Join CrewX",
+    "label": "Be part of",
+    "type": "text",
+    "defaultValue": "Be part of"
+  },
+  {
+    "id": "field_0185",
+    "section": "Join CrewX",
+    "label": "what makes it happen.",
+    "type": "text",
+    "defaultValue": "what makes it happen."
+  },
+  {
+    "id": "field_0186",
+    "section": "Join CrewX",
+    "label": "Tell us a little about yourself and your event experience.",
+    "type": "text",
+    "defaultValue": "Tell us a little about yourself and your event experience."
+  },
+  {
+    "id": "field_0187",
+    "section": "Join CrewX",
+    "label": "Want to connect with other volunteers? Join our WhatsApp community.",
+    "type": "text",
+    "defaultValue": "Want to connect with other volunteers? Join our WhatsApp community."
+  },
+  {
+    "id": "field_0188",
+    "section": "Join CrewX",
+    "label": "Join WhatsApp community",
+    "type": "text",
+    "defaultValue": "Join WhatsApp community "
+  }
+]
