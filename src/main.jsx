@@ -1,5 +1,5 @@
 import { useSiteContent, SiteContentProvider } from "./content/SiteContent";
-import AdminPage from "./pages/Admin";import Arrow from './components/Arrow';
+import AdminPage from "./pages/Admin";import ResetPassword from "./pages/ResetPassword";import Arrow from './components/Arrow';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import gsap from 'gsap';
@@ -113,7 +113,7 @@ function PageMetadata() {
   const { pathname } = useLocation();
   const { value: contentValue } = useSiteContent();
   useEffect(() => {
-    const [title, description] = pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname === '/admin' ? ['Admin | CrewX', 'CrewX website administration.'] : pageMetadata[pathname] || pageMetadata['/'];
+    const [title, description] = pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname.startsWith('/admin') ? ['Admin | CrewX', 'CrewX website administration.'] : pageMetadata[pathname] || pageMetadata['/'];
     document.title = title;
     document.querySelector('meta[name="description"]').setAttribute('content', description);
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -121,11 +121,11 @@ function PageMetadata() {
     canonical.href = `https://teamcrewx.vercel.app${pageMetadata[pathname] ? pathname : '/'}`;
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
-    robots.content = pathname === '/admin' ? 'noindex, nofollow' : 'index, follow';
+    robots.content = pathname.startsWith('/admin') ? 'noindex, nofollow' : 'index, follow';
   }, [pathname, contentValue]);
   return null;
 }
 
 function ScrollReset() {const { pathname, hash } = useLocation();useEffect(() => {if (hash) {requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());} else {window.scrollTo(0, 0);}}, [pathname, hash]);return null;}
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollReset /><Routes><Route path='/' element={<App />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/join' element={<JoinPage />} /><Route path='/admin' element={<AdminPage />} /></Routes></SiteContentProvider></BrowserRouter>);
+createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollReset /><Routes><Route path='/' element={<App />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/join' element={<JoinPage />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /></Routes></SiteContentProvider></BrowserRouter>);
