@@ -36,9 +36,10 @@ export const defaultServices = [
   ['Merchandise & help desk','We help run merchandise counters and answer visitor questions.'],
 ];
 export const defaultPastEvents = [
-  { name:'Diljit Dosanjh Live', location:'Indore', image:'/images/gallery-7.jpg', alt:'Team members working behind the scenes at an event', description:'Our team helped manage food and drink staff, porters and event crew.' },
+  { name:'Diljit Dosanjh Live', location:'Indore', image:'/images/event-crew-optimized.webp', alt:'Event crew together at Diljit Dosanjh Live', description:'Our team helped manage food and drink staff, porters and event crew.' },
   { name:'Anuv Jain Live', location:'Indore', image:'/images/gallery-4-optimized.webp', alt:'Event team backstage at Anuv Jain Live', description:'Our team provided event crew to Buzz Events and helped coordinate staff on the ground.' },
   { name:'Adani Grahlaxmi Utsav', location:'Mumbai', image:'/images/adani-event-optimized.webp', alt:'The event team on stage at Adani Grahlaxmi Utsav', description:'Our team supplied event staff and helped with on-ground work at The Westin, Mumbai.' },
+  { name:'Run for Tiger', location:'Van Bhavan, Bhopal', image:'/images/run-for-tiger-bhopal.jpg', alt:'Run for Tiger volunteers at Van Bhavan in Bhopal', description:'We provided volunteers to support the Run for Tiger event at Van Bhavan, Bhopal.' },
 ];
 export const defaultContent = { values:defaultValues, services:defaultServices, pastEvents:defaultPastEvents, upcomingEvents:[] };
 export function mergeContent(data) {
