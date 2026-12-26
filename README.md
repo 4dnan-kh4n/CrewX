@@ -43,3 +43,11 @@ The editor supports website text, links, images, counts, and the service and eve
 
 For password recovery, add `https://teamcrewx.vercel.app/admin/reset-password` to the Supabase project's Authentication → URL Configuration → Redirect URLs. The admin sign-in page can then request a recovery email. The address configured in `VITE_ADMIN_EMAIL` must be able to receive Supabase Auth emails: the default email service only sends to organization members; otherwise configure custom SMTP. The recipient sets their own password on the reset page. Do not share passwords, recovery links, or service-role keys.
 
+
+## Event volunteer forms
+
+Run the complete `supabase/volunteer-forms.sql` in the same Supabase project after `setup.sql`, then deploy the updated website. Sign in at `/admin` and choose **Volunteer forms**. Create a form for each event, add any extra questions, set it to **Open** and save it. Copy the form link and share it with volunteers. Closed forms no longer accept applications.
+
+Every application requires a name, email, Indian mobile number, photo and consent. The database rejects another application to the same form with the same normalized email or mobile number. Different contact details cannot be recognized as the same person. Photos are resized to JPEG before upload and stored privately with the application. Admins can review and set a status, delete one response, delete all responses, or delete the whole form. Deleting a response also deletes its photo. Volunteer information is not stored in GitHub.
+
+Before collecting real applications, test the entire flow using a test form: submit a test profile, verify that duplicates are blocked, check the admin card and photo, and delete the test data. Public submissions do not currently have CAPTCHA or dedicated rate limiting; monitor usage and add abuse protection before sharing links widely.

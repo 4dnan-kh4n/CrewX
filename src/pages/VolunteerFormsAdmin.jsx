@@ -1,0 +1,75 @@
+import React, { useEffect, useState } from 'react';
+import { supabase } from '../content/supabase';
+import { QUESTION_TYPES } from '../content/volunteerForms';
+import './volunteer.css';
+
+const fresh = () => ({ title:'', description:'', status:'closed', questions:[] });
+const prepare = form => ({...form, questions:form.questions.map(q => ({...q, optionsText:(q.options || []).join('\n')}))});
+const question = () => ({id:crypto.randomUUID(), label:'', type:'short', required:false, optionsText:''});
+
+export default function VolunteerFormsAdmin({ onDirtyChange }) {
+  const [forms,setForms] = useState([]); const [selected,setSelected] = useState(null);
+  const [draft,setDraft] = useState(null); const [tab,setTab] = useState('setup');
+  const [rows,setRows] = useState([]); const [photos,setPhotos] = useState({}); const [page,setPage] = useState(0); const [count,setCount] = useState(0);
+  const [busy,setBusy] = useState(false); const [error,setError] = useState(''); const [message,setMessage] = useState('');
+  const [revision,setRevision] = useState(0);
+  const [dirty,setDirty] = useState(false);
+  useEffect(() => { onDirtyChange(dirty); return () => onDirtyChange(false); }, [dirty, onDirtyChange]);
+  const update = changes => { setDraft(previous => ({...previous,...changes})); setDirty(true); setMessage(''); };
+  useEffect(() => { const warn = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload',warn); return () => window.removeEventListener('beforeunload',warn); },[dirty]);
+  async function loadForms() {
+    const {data,error:err} = await supabase.from('volunteer_forms').select('*').order('created_at',{ascending:false});
+    if (err) setError('Could not load forms. Check that the volunteer forms database setup is complete.'); else setForms(data || []);
+  }
+  useEffect(() => { loadForms(); },[]);
+  useEffect(() => {
+    if (!selected?.id || tab !== 'responses') return;
+    let active = true;
+    async function load() {
+      setRows([]); setPhotos({}); setError('');
+      const {data,count:total,error:err} = await supabase.from('volunteer_submissions').select('id,full_name,email,phone,answers,questions_snapshot,review_status,created_at',{count:'exact'}).eq('form_id',selected.id).order('created_at',{ascending:false}).range(page*24,page*24+23);
+      if (!active) return;
+      if (err) {setError('Could not load volunteer data. Please try again.'); return;}
+      setRows(data || []); setCount(total || 0);
+      const images = await Promise.all((data || []).map(async row => {const result = await supabase.rpc('get_volunteer_photo',{p_submission_id:row.id}); return [row.id,result.error || !result.data ? '' : result.data.replace(/\s/g,'')];}));
+      if (active) setPhotos(Object.fromEntries(images));
+    }
+    load(); return () => {active=false;};
+  },[selected?.id,tab,page,revision]);
+  function leave() { if (dirty && !window.confirm('Discard unsaved form changes?')) return; setSelected(null); setDraft(null); setDirty(false); setError(''); setMessage(''); }
+  function select(form) { setSelected(form); setDraft(prepare(form)); setTab('setup'); setPage(0); setDirty(false); setError(''); setMessage(''); }
+  function add() {select({...fresh(), id:null});}
+  function changeQuestion(id,changes) {update({questions:draft.questions.map(q => q.id === id ? {...q,...changes} : q)});}
+  async function save(event) {
+    event.preventDefault(); setError(''); setMessage('');
+    const questions = draft.questions.map(({optionsText,...q}) => ({...q,label:q.label.trim(), ...(q.type === 'choice' || q.type === 'multiple' ? {options:[...new Set(optionsText.split('\n').map(s=>s.trim()).filter(Boolean))]} : {options:[]})}));
+    if (!draft.title.trim() || questions.some(q => !q.label || ((q.type === 'choice' || q.type === 'multiple') && (q.options.length < 1 || q.options.length > 20 || q.options.some(o=>o.length>120))))) {setError('Add an event name, a label for each question and 1–20 options for each choice question.');return;}
+    setBusy(true);
+    const payload = {title:draft.title.trim(),description:draft.description.trim(),status:draft.status,questions};
+    const result = selected.id ? await supabase.from('volunteer_forms').update(payload).eq('id',selected.id).select().single() : await supabase.from('volunteer_forms').insert(payload).select().single();
+    setBusy(false);
+    if (result.error) {setError('Could not save this form. Check your connection and database setup.'); return;}
+    setSelected(result.data); setDraft(prepare(result.data)); setDirty(false); setMessage('Form saved. You can now copy its link.'); await loadForms();
+  }
+  async function removeForm() {
+    if (!window.confirm('Delete this form and ALL its volunteer data and photos? This cannot be undone.')) return;
+    setBusy(true); const {error:err} = await supabase.from('volunteer_forms').delete().eq('id',selected.id); setBusy(false);
+    if (err) {setError('Could not delete the form. Please try again.');return;} setDirty(false); setSelected(null); setDraft(null); setMessage('Form and its data deleted.'); await loadForms();
+  }
+  async function removeResponses(id) {
+    if (!window.confirm(id ? 'Delete this volunteer and their photo? This cannot be undone.' : 'Delete ALL volunteer data and photos for this event? This cannot be undone.')) return;
+    let query = supabase.from('volunteer_submissions').delete().eq('form_id',selected.id);
+    if (id) query=query.eq('id',id);
+    const {error:err} = await query;
+    if (err) setError('Could not delete volunteer data. Please try again.'); else {setPage(0);setRevision(n=>n+1);setMessage('Volunteer data deleted.');}
+  }
+  async function changeStatus(id,status) {
+    const {error:err} = await supabase.from('volunteer_submissions').update({review_status:status}).eq('id',id).eq('form_id',selected.id);
+    if (err) setError('Could not update the status. Please try again.'); else setRows(previous=>previous.map(row=>row.id===id ? {...row,review_status:status} : row));
+  }
+  const link = selected?.id ? `${window.location.origin}/apply/${selected.id}` : '';
+  async function copy() {try {await navigator.clipboard.writeText(link);setMessage('Link copied. Share it with your volunteers.');} catch {setMessage('Select and copy the link below.');}}
+  if (!selected) return <div className="va"><div className="va-heading"><div><h2>Event forms</h2><p>Create one form for each event and share its link with your volunteers.</p></div><button className="admin-primary" onClick={add}>Create a form</button></div>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}{forms.length ? <div className="va-list">{forms.map(form=><button className="va-form-card" key={form.id} onClick={()=>select(form)}><span className={`va-pill ${form.status}`}>{form.status}</span><strong>{form.title}</strong><small>Manage form and volunteer data</small></button>)}</div> : <div className="va-empty"><h3>No forms yet</h3><p>Create your first event form to start collecting volunteer details.</p></div>}</div>;
+  return <div className="va"><button type="button" className="va-back" onClick={leave}>← All forms</button><div className="va-heading"><div><span className="va-kicker">EVENT FORM</span><h2>{selected.title || 'New form'}</h2><p>Name, email, Indian mobile number and profile photo are always required.</p></div>{selected.id && <span className={`va-pill ${selected.status}`}>{selected.status}</span>}</div>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}{selected.id && <div className="va-tabs"><button className={tab==='setup'?'active':''} onClick={()=>setTab('setup')}>Form setup</button><button className={tab==='responses'?'active':''} onClick={()=>setTab('responses')}>Volunteer data</button></div>}
+  {tab === 'setup' ? <form onSubmit={save}><div className="admin-panel"><h2>Event details</h2><label>Event name<input maxLength="120" required value={draft.title} onChange={e=>update({title:e.target.value})}/></label><label>Form introduction<textarea maxLength="2000" rows="4" value={draft.description} onChange={e=>update({description:e.target.value})} placeholder="Tell volunteers about the event and the help you need."/></label><label>Form status<select value={draft.status} onChange={e=>update({status:e.target.value})}><option value="closed">Closed — not accepting responses</option><option value="open">Open — accepting responses</option></select></label>{selected.id && <div className="va-share"><label>Shareable form link<input readOnly value={link} onFocus={e=>e.target.select()}/></label><button type="button" className="admin-secondary" onClick={copy}>Copy link</button><small>Save the form as open before sharing it.</small></div>}</div><div className="admin-panel"><div className="va-heading"><div><h2>Extra questions</h2><p>Add up to 20 questions for this event.</p></div><button type="button" className="admin-secondary" disabled={draft.questions.length>=20} onClick={()=>update({questions:[...draft.questions,question()]})}>Add question</button></div>{draft.questions.map((q,index)=><div className="va-question" key={q.id}><div className="va-heading"><strong>Question {index+1}</strong><button type="button" className="admin-remove" onClick={()=>update({questions:draft.questions.filter(item=>item.id!==q.id)})}>Remove</button></div><label>Question<input required maxLength="200" value={q.label} onChange={e=>changeQuestion(q.id,{label:e.target.value})}/></label><label>Answer type<select value={q.type} onChange={e=>changeQuestion(q.id,{type:e.target.value})}>{QUESTION_TYPES.map(type=><option key={type.value} value={type.value}>{type.label}</option>)}</select></label>{['choice','multiple'].includes(q.type) && <label>Options, one per line<textarea rows="4" value={q.optionsText} onChange={e=>changeQuestion(q.id,{optionsText:e.target.value})}/></label>}<label className="va-check"><input type="checkbox" checked={q.required} onChange={e=>changeQuestion(q.id,{required:e.target.checked})}/> Required question</label></div>)}</div><div className="va-actions"><button className="admin-primary" disabled={busy}>{busy?'Saving…':'Save form'}</button>{selected.id && <button type="button" className="admin-remove" disabled={busy} onClick={removeForm}>Delete form and all data</button>}</div></form> : <div><div className="va-heading"><div><h2>Volunteer data</h2><p>{count} {count===1?'response':'responses'} · Photos and details are visible only to admins.</p></div><button type="button" className="admin-remove" disabled={!count} onClick={()=>removeResponses()}>Delete all data</button></div>{rows.length ? <div className="va-responses">{rows.map(row=><article className="va-response" key={row.id}><div className="va-person">{photos[row.id] ? <img src={`data:image/jpeg;base64,${photos[row.id]}`} alt={`Profile of ${row.full_name}`}/> : <div className="va-photo-placeholder">Photo</div>}<div><h3>{row.full_name}</h3><p>{row.email}</p><p>{row.phone}</p><small>{new Date(row.created_at).toLocaleString('en-IN')}</small></div></div>{(row.questions_snapshot || []).map(q=><div className="va-answer" key={q.id}><strong>{q.label}</strong><p>{Array.isArray(row.answers[q.id]) ? row.answers[q.id].join(', ') : row.answers[q.id] || '—'}</p></div>)}<label className="va-status">Review status<select value={row.review_status} onChange={e=>changeStatus(row.id,e.target.value)}><option value="new">New</option><option value="shortlisted">Shortlisted</option><option value="not_selected">Not selected</option></select></label><button type="button" className="admin-remove" onClick={()=>removeResponses(row.id)}>Delete volunteer</button></article>)}</div> : <div className="va-empty"><p>No volunteer responses on this page yet.</p></div>}<div className="va-pagination"><button className="admin-secondary" disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</button><span>Page {page+1}</span><button className="admin-secondary" disabled={(page+1)*24>=count} onClick={()=>setPage(p=>p+1)}>Next</button></div></div>}</div>;
+}

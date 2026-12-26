@@ -1,4 +1,5 @@
 import { useSiteContent, SiteContentProvider } from "./content/SiteContent";
+import VolunteerForm from './pages/VolunteerForm';
 import AdminPage from "./pages/Admin";import ResetPassword from "./pages/ResetPassword";import Arrow from './components/Arrow';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -113,7 +114,7 @@ function PageMetadata() {
   const { pathname } = useLocation();
   const { value: contentValue } = useSiteContent();
   useEffect(() => {
-    const [title, description] = pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname.startsWith('/admin') ? ['Admin | CrewX', 'CrewX website administration.'] : pageMetadata[pathname] || pageMetadata['/'];
+    const [title, description] = pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname.startsWith('/apply/') ? ['Volunteer registration | CrewX', 'Register to join the event crew.'] : pathname.startsWith('/admin') ? ['Admin | CrewX', 'CrewX website administration.'] : pageMetadata[pathname] || pageMetadata['/'];
     document.title = title;
     document.querySelector('meta[name="description"]').setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
@@ -126,11 +127,11 @@ function PageMetadata() {
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical.href);
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
-    robots.content = pathname.startsWith('/admin') ? 'noindex, nofollow' : 'index, follow';
+    robots.content = (pathname.startsWith('/admin') || pathname.startsWith('/apply/')) ? 'noindex, nofollow' : 'index, follow';
   }, [pathname, contentValue]);
   return null;
 }
 
 function ScrollReset() {const { pathname, hash } = useLocation();useEffect(() => {if (hash) {requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());} else {window.scrollTo(0, 0);}}, [pathname, hash]);return null;}
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollReset /><Routes><Route path='/' element={<App />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/join' element={<JoinPage />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /></Routes></SiteContentProvider></BrowserRouter>);
+createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollReset /><Routes><Route path='/' element={<App />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/apply/:formId' element={<VolunteerForm />} /><Route path='/join' element={<JoinPage />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /></Routes></SiteContentProvider></BrowserRouter>);
