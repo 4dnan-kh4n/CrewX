@@ -1,6 +1,7 @@
 import { useSiteContent, SiteContentProvider } from "./content/SiteContent";
 import VolunteerForm from './pages/VolunteerForm';
 import ClickFeedback from './components/ClickFeedback';
+import ScrollManager from './components/ScrollManager';
 import AdminPage from "./pages/Admin";import ResetPassword from "./pages/ResetPassword";import Arrow from './components/Arrow';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -133,6 +134,4 @@ function PageMetadata() {
   return null;
 }
 
-function ScrollReset() {const { pathname, hash } = useLocation();useEffect(() => {if (hash) {requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());} else {window.scrollTo(0, 0);}}, [pathname, hash]);return null;}
-
-createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollReset /><ClickFeedback /><Routes><Route path='/' element={<App />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/apply/:formId' element={<VolunteerForm />} /><Route path='/join' element={<JoinPage />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /></Routes></SiteContentProvider></BrowserRouter>);
+createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollManager /><ClickFeedback /><Routes><Route path='/' element={<App />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/apply/:formId' element={<VolunteerForm />} /><Route path='/join' element={<JoinPage />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /></Routes></SiteContentProvider></BrowserRouter>);
