@@ -63,3 +63,30 @@
 .va-photo-dialog-header{align-items:center;margin:0 0 10px;color:#ddd}
 .va-photo-dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 85px);object-fit:contain;margin:auto}
 @media(max-width:600px){.va-volunteer-dialog{padding:18px;max-height:90dvh}.va-dialog-profile{gap:14px}.va-photo-button,.va-photo-missing{width:86px;height:86px}}
+
+/* Keep the volunteer journey compact without crowding the fields. */
+.vf-top{padding:20px 0}
+.vf-intro{padding:32px 0 8px}
+.vf-intro h1{margin:12px 0}
+.vf-intro p{margin:10px 0}
+.vf-card{margin:12px 0;padding:clamp(20px,4vw,32px)}
+.vf-card h2{margin-bottom:20px}
+.vf-question{margin-bottom:18px}
+.vf-extra{padding-top:20px;margin-top:22px}
+.vf-consent{margin:22px 0}
+.vf-success{margin-top:28px}
+.vf-footer{padding:16px 0 20px}
+.admin-main--volunteer{padding-top:26px;padding-bottom:36px}
+.admin-main--volunteer .admin-top{margin-bottom:22px}
+.va-heading{margin-bottom:16px}
+.va-back{margin-bottom:14px}
+.va-tabs{margin-bottom:16px}
+.va .admin-panel{margin-bottom:16px}
+.va .admin-panel label{margin-bottom:16px}
+.va-question{margin:12px 0;padding:16px}
+.va-question .va-heading{margin-bottom:12px}
+.va .va-check{margin-bottom:0}
+.va-add-question{margin-top:14px}
+.va-pagination{margin:16px 0}
+@media(max-width:800px){.admin-main--volunteer{padding-top:18px;padding-bottom:28px}}
+@media(max-width:700px){.vf-top{padding:16px 0}.vf-intro{padding-top:24px}.vf-success{margin-top:24px}}
