@@ -19,3 +19,23 @@
 .va-details{padding:0 18px 20px;border-top:1px solid #383838}
 .va-details .admin-remove{min-height:44px;padding:0 4px}
 @media(max-width:600px){.va-summary{padding:12px;gap:10px}.va-summary .va-person{gap:10px}.va-summary .va-person img,.va-summary .va-photo-placeholder{width:48px;height:48px}.va-person-info{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px}.va-list-actions{flex-direction:column;align-items:flex-end;gap:7px}.va-more{font-size:12px}.va-details{padding:0 12px 16px}}
+
+/* Clearer form headings, questions and feedback. */
+.vf-intro h1{font-size:clamp(30px,4.5vw,46px);line-height:1.12;letter-spacing:-.035em;overflow-wrap:anywhere}
+.vf-description{white-space:pre-line;overflow-wrap:anywhere}
+.va-question{background:#222;border:1px solid #484848;border-left:3px solid #ff8058;border-radius:6px;padding:20px;margin:16px 0}
+.va-question .va-heading strong{color:#ffb299;font-size:14px}
+.va-question label:last-child{margin-bottom:0}
+.va-add-question{display:flex;justify-content:flex-start;margin-top:20px}
+.va-success-dialog{width:min(420px,calc(100% - 36px));margin:auto;padding:28px;background:#1e1e1e;color:#f5f5f2;border:1px solid #555;border-radius:10px;box-shadow:0 20px 70px #0009}
+.va-success-dialog::backdrop{background:#000b}
+.va-success-dialog h2{margin:14px 0 8px;font-size:24px}
+.va-success-dialog p{margin:0 0 22px;color:#ccc;line-height:1.5}
+.va-success-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#244c34;color:#b0e2bf;font-size:22px}
+.admin-shell button,.admin-login button{transition:transform .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+.admin-shell button:not(:disabled):active,.admin-login button:not(:disabled):active{transform:scale(.97)}
+.admin-shell .admin-primary:not(:disabled):hover,.admin-login .admin-primary:not(:disabled):hover{background:#ff8058;box-shadow:0 4px 18px #ff633333}
+.va-success-dialog[open]{animation:va-dialog-enter .2s ease-out}
+@keyframes va-dialog-enter{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.va-question{padding:16px}.va-success-dialog{padding:22px}}
+@media(prefers-reduced-motion:reduce){.admin-shell button,.admin-login button{transition:none}.admin-shell button:not(:disabled):active,.admin-login button:not(:disabled):active{transform:none}.va-success-dialog[open]{animation:none}}
