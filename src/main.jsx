@@ -104,7 +104,7 @@ function App() {const { value: contentValue, content } = useSiteContent();
 }
 
 const pageMetadata = {
-  '/': ['CrewX Bhopal | CrewX Workforce Solution - Event Staffing', 'CrewX Workforce Solution is a Bhopal event staffing team providing event crew, volunteers and on-ground support in Bhopal, Indore and across Madhya Pradesh.'],
+  '/': ['CrewX | Event Manpower & On-Ground Support in Bhopal & Indore', 'CrewX Workforce Solutions & Events provides experienced event manpower, volunteers, production, hospitality and on-ground event support across Bhopal and Indore.'],
   '/events': ['Events in Bhopal | CrewX Workforce Solution', 'Find CrewX event and crew opportunity updates in Bhopal and across Madhya Pradesh.'],
   '/events/past': ['Past Events | CrewX Workforce Solution', 'Explore the concerts and events our team has supported in Indore and Mumbai.'],
   '/join': ['Join the Crew | CrewX Workforce Solution', 'Join the CrewX event crew network in Bhopal and tell us about your event experience.']
@@ -116,9 +116,14 @@ function PageMetadata() {
     const [title, description] = pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname.startsWith('/admin') ? ['Admin | CrewX', 'CrewX website administration.'] : pageMetadata[pathname] || pageMetadata['/'];
     document.title = title;
     document.querySelector('meta[name="description"]').setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {canonical = document.createElement('link');canonical.rel = 'canonical';document.head.appendChild(canonical);}
     canonical.href = `https://teamcrewx.vercel.app${pageMetadata[pathname] ? pathname : '/'}`;
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical.href);
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
     robots.content = pathname.startsWith('/admin') ? 'noindex, nofollow' : 'index, follow';

@@ -20,8 +20,8 @@ export const extraFields = [
   { id:'menu_close', section:'Navigation', label:'Close menu button', type:'text', defaultValue:'Close' },
   { id:'event_experience_label', section:'Past events', label:'Event card label', type:'text', defaultValue:'TEAM EXPERIENCE' },
   { id:'upcoming_more_label', section:'Upcoming events', label:'Event link text', type:'text', defaultValue:'Find out more' },
-  { id:'seo_home_title', section:'Search results', label:'Home page title', type:'text', defaultValue:'CrewX Bhopal | CrewX Workforce Solution - Event Staffing' },
-  { id:'seo_home_description', section:'Search results', label:'Home page description', type:'text', defaultValue:'CrewX Workforce Solution is a Bhopal event staffing team providing event crew, volunteers and on-ground support in Bhopal, Indore and across Madhya Pradesh.' },
+  { id:'seo_home_title', section:'Search results', label:'Home page title', type:'text', defaultValue:'CrewX | Event Manpower & On-Ground Support in Bhopal & Indore' },
+  { id:'seo_home_description', section:'Search results', label:'Home page description', type:'text', defaultValue:'CrewX Workforce Solutions & Events provides experienced event manpower, volunteers, production, hospitality and on-ground event support across Bhopal and Indore.' },
 ];
 export const allFields = [...extraFields, ...fields];
 export const defaultValues = Object.fromEntries(allFields.map(field => [field.id, field.defaultValue]));
