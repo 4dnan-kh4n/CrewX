@@ -72,3 +72,7 @@
 @media(max-width:800px){.event-navigation{margin-bottom:50px}.past-events-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.past-events-cta{margin-top:50px}}
 @media(max-width:550px){.past-events-page h1{font-size:clamp(46px,11vw,65px)}.past-events-grid{grid-template-columns:1fr;margin-top:40px}.past-events-cta{align-items:flex-start;flex-direction:column}.event-navigation{gap:25px}.event-navigation a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.past-event-image img{transition:none}.past-event-card:hover .past-event-image img{transform:none}}
+
+/* Sharpen the original hero at its displayed size without enlarging the image. */
+.hero-image-filter{position:absolute;width:0;height:0;overflow:hidden}
+.hero-slider .slider-image img,.hero-slider .slider-image.active img{filter:url(#hero-image-sharpen);transform:none;transition:none;will-change:auto}
