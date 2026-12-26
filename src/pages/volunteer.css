@@ -90,3 +90,7 @@
 .va-pagination{margin:16px 0}
 @media(max-width:800px){.admin-main--volunteer{padding-top:18px;padding-bottom:28px}}
 @media(max-width:700px){.vf-top{padding:16px 0}.vf-intro{padding-top:24px}.vf-success{margin-top:24px}}
+
+.va-export{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:0 0 18px;padding:18px;background:#191919;border:1px solid #383838;border-radius:6px}
+.va-export strong{font-size:15px}.va-export p{font-size:13px;margin:5px 0 12px}.va-export-option{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#ddd}.va-export-option input{width:18px;height:18px;accent-color:#ff6333}.va-export-option span{color:#aaa}.va-export-actions{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.va-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;white-space:nowrap}.va-export-progress{font-size:12px;color:#bbb;line-height:1.4}
+@media(max-width:600px){.va-export{flex-direction:column;gap:14px;padding:16px}.va-export-actions{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center}.va-export-progress{flex-basis:100%}}
