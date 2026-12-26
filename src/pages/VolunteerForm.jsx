@@ -18,7 +18,7 @@ const messages = {
 
 function Question({ question, value, onChange }) {
   const id = `question-${question.id}`;
-  const label = <>{question.label}{question.required && <span aria-hidden="true"> *</span>}</>;
+  const label = <span className="vf-question-label">{question.label}{question.required && <span aria-hidden="true"> *</span>}</span>;
   if (question.type === 'multiple') return <fieldset className="vf-question"><legend>{label}</legend>{question.options.map(option => <label className="vf-option" key={option}><input type="checkbox" checked={(value || []).includes(option)} onChange={event => onChange(event.target.checked ? [...(value || []),option] : (value || []).filter(item => item !== option))}/>{option}</label>)}</fieldset>;
   return <label className="vf-question" htmlFor={id}>{label}{question.type === 'long' ? <textarea id={id} rows="4" maxLength="2000" required={question.required} value={value || ''} onChange={e => onChange(e.target.value)}/> : question.type === 'choice' ? <select id={id} required={question.required} value={value || ''} onChange={e => onChange(e.target.value)}><option value="">Select an option</option>{question.options.map(option => <option key={option} value={option}>{option}</option>)}</select> : <input id={id} type="text" inputMode={question.type === 'number' ? 'decimal' : undefined} maxLength={question.type === 'short' ? 2000 : undefined} required={question.required} value={value || ''} onChange={e => onChange(e.target.value)}/>}</label>;
 }
