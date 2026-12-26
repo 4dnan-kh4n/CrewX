@@ -1,4 +1,5 @@
 import fields from './fields.json';
+import { defaultBlogPosts } from './blogPosts';
 
 export const extraFields = [
   { id:'hero_image', section:'Hero', label:'Hero image', type:'image', defaultValue:'/images/hero-crew-optimized.webp' },
@@ -41,12 +42,13 @@ export const defaultPastEvents = [
   { name:'Adani Grahlaxmi Utsav', location:'Mumbai', image:'/images/adani-event-optimized.webp', alt:'The event team on stage at Adani Grahlaxmi Utsav', description:'Our team supplied event staff and helped with on-ground work at The Westin, Mumbai.' },
   { name:'Run for Tiger', location:'Van Bhavan, Bhopal', image:'/images/run-for-tiger-bhopal.jpg', alt:'Run for Tiger volunteers at Van Bhavan in Bhopal', description:'We provided volunteers to support the Run for Tiger event at Van Bhavan, Bhopal.' },
 ];
-export const defaultContent = { values:defaultValues, services:defaultServices, pastEvents:defaultPastEvents, upcomingEvents:[] };
+export const defaultContent = { values:defaultValues, services:defaultServices, pastEvents:defaultPastEvents, upcomingEvents:[], blogPosts:defaultBlogPosts };
 export function mergeContent(data) {
   return {
     values:{ ...defaultValues, ...(data?.values && typeof data.values === 'object' ? data.values : {}) },
     services:Array.isArray(data?.services) ? data.services : defaultServices,
     pastEvents:Array.isArray(data?.pastEvents) ? data.pastEvents : defaultPastEvents,
     upcomingEvents:Array.isArray(data?.upcomingEvents) ? data.upcomingEvents : [],
+    blogPosts:Array.isArray(data?.blogPosts) ? data.blogPosts : defaultBlogPosts,
   };
 }

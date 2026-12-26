@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import Arrow from '../components/Arrow';
 
 function BackHeader() {const { value: contentValue } = useSiteContent();
-  return <header className="event-header"><Link className="brand" to="/" aria-label="CrewX home">{contentValue("field_0150")}<span>{contentValue("field_0151")}</span><small>{contentValue("field_0152")}</small></Link><nav><Link to="/events">{contentValue("field_0153")}</Link><Link to="/"><Arrow direction="left" />{contentValue("field_0154")}</Link></nav></header>;
+  return <header className="event-header"><Link className="brand" to="/" aria-label="CrewX home">{contentValue("field_0150")}<span>{contentValue("field_0151")}</span><small>{contentValue("field_0152")}</small></Link><nav><Link to="/events">{contentValue("field_0153")}</Link><Link to="/blog">Blog</Link><Link to="/"><Arrow direction="left" />{contentValue("field_0154")}</Link></nav></header>;
 }
 function EventFooter() {const { value: contentValue } = useSiteContent();
-  return <footer className="event-footer"><Link className="brand" to="/">{contentValue("field_0155")}<span>{contentValue("field_0156")}</span><small>{contentValue("field_0157")}</small></Link><p>{contentValue("field_0158")}</p><div><Link to="/events">{contentValue("field_0159")}</Link><Link to="/">{contentValue("field_0160")}<Arrow direction="up" /></Link></div><p>© {new Date().getFullYear()}{contentValue("field_0161")}</p></footer>;
+  return <footer className="event-footer"><Link className="brand" to="/">{contentValue("field_0155")}<span>{contentValue("field_0156")}</span><small>{contentValue("field_0157")}</small></Link><p>{contentValue("field_0158")}</p><div><Link to="/events">{contentValue("field_0159")}</Link><Link to="/blog">Blog</Link><Link to="/">{contentValue("field_0160")}<Arrow direction="up" /></Link></div><p>© {new Date().getFullYear()}{contentValue("field_0161")}</p></footer>;
 }
 function EventNavigation({ current }) {const { value: contentValue } = useSiteContent();
   return <nav className="event-navigation" aria-label="Event categories"><Link to="/events" aria-current={current === 'upcoming' ? 'page' : undefined}>{contentValue("field_0162")}</Link><Link to="/events/past" aria-current={current === 'past' ? 'page' : undefined}>{contentValue("field_0163")}</Link></nav>;

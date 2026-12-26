@@ -10,3 +10,7 @@
 /* Center the editor in the available space, including on wide screens. */
 .admin-main{margin-inline:auto;min-width:0}
 @media(max-width:800px){.admin-main{width:100%}.admin-sidebar{min-width:0}.admin-sidebar nav{max-width:100%}}
+
+.blog-editor-item{border:1px solid #444;border-radius:6px;background:#202020;margin:12px 0;overflow:hidden}
+.blog-editor-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px;text-align:left;color:#fff;border:0;background:transparent;cursor:pointer;font:inherit}
+.blog-editor-toggle span:first-child{display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}.blog-editor-toggle small,.blog-editor-fields label small{color:#aaa;font-size:12px;font-weight:400;line-height:1.5}.blog-editor-fields{padding:0 16px 18px}.blog-editor-fields>label{display:flex;flex-direction:column;gap:8px;margin:0 0 18px;font-size:14px;font-weight:600;color:#dedede}.blog-editor-fields input:not([type=checkbox]),.blog-editor-fields textarea{width:100%;font:inherit;font-weight:400;color:#fff;background:#101010;border:1px solid #555;border-radius:4px;padding:11px 12px}.blog-editor-fields textarea{resize:vertical}.blog-editor-fields .blog-editor-publish{display:flex;flex-direction:row;align-items:center}.blog-editor-publish input{width:18px;height:18px;accent-color:#ff6333}
