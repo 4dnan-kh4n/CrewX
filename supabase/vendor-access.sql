@@ -18,9 +18,53 @@ grant execute on function public.vendor_can_review(uuid) to authenticated;
 drop policy if exists "Vendors read assigned forms" on public.volunteer_forms;
 create policy "Vendors read assigned forms" on public.volunteer_forms for select to authenticated using (public.vendor_can_review(id));
 drop policy if exists "Vendors read assigned submissions" on public.volunteer_submissions;
-create policy "Vendors read assigned submissions" on public.volunteer_submissions for select to authenticated using (public.vendor_can_review(form_id));
 drop policy if exists "Vendors review assigned submissions" on public.volunteer_submissions;
-create policy "Vendors review assigned submissions" on public.volunteer_submissions for update to authenticated using (public.vendor_can_review(form_id)) with check (public.vendor_can_review(form_id));
+
+-- Never give vendors table access: even hidden columns can be requested directly.
+-- A narrow allowlist also keeps custom free-text answers from leaking contact details.
+create or replace function public.list_vendor_submissions(p_form_id uuid, p_offset integer default 0) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare result jsonb;
+begin
+  if public.vendor_can_review(p_form_id) is not true then raise exception 'NOT_AUTHORIZED'; end if;
+  if p_offset is null or p_offset < 0 or p_offset > 10000 then raise exception 'INVALID_OFFSET'; end if;
+  select jsonb_build_object(
+    'count',(select count(*) from public.volunteer_submissions where form_id=p_form_id),
+    'rows',coalesce(jsonb_agg(jsonb_build_object(
+      'id',s.id,
+      'full_name',case when s.full_name ~ '^[[:alpha:] .''-]{1,120}$' then s.full_name else 'Volunteer' end,
+      'review_status',s.review_status,'created_at',s.created_at,
+      'questions_snapshot',safe.questions,'answers',safe.answers
+    ) order by s.created_at desc, s.id desc),'[]'::jsonb)
+  ) into result
+  from (select * from public.volunteer_submissions where form_id=p_form_id order by created_at desc,id desc limit 24 offset p_offset) s
+  cross join lateral (
+    select coalesce(jsonb_agg(jsonb_build_object('id','safe-'||ordinal,'label',q->>'label')),'[]'::jsonb) as questions,
+           coalesce(jsonb_object_agg('safe-'||ordinal,s.answers->(q->>'id')),'{}'::jsonb) as answers
+    from jsonb_array_elements(s.questions_snapshot) with ordinality as question(q,ordinal)
+    where jsonb_typeof(s.answers->(q->>'id'))='string' and (
+      (lower(trim(q->>'label')) ~ '^age[?]?$' and s.answers->>(q->>'id') ~ '^[0-9]{1,2}$') or
+      (lower(trim(q->>'label')) ~ '^height( \(in cms\))?[?]?$' and s.answers->>(q->>'id') ~ '^[0-9]{2,3}(\.[0-9])?$') or
+      (lower(trim(q->>'label')) ~ '^gender[?]?$' and lower(s.answers->>(q->>'id')) in ('male','female','other','prefer not to say')) or
+      (lower(trim(q->>'label')) ~ '^(current |your |home )?(city|town)( of residence)?[?]?$' and s.answers->>(q->>'id') ~ '^[[:alpha:] .''-]{1,60}$') or
+      (lower(trim(q->>'label')) in ('do you have previous event experience?','have you previously worked with crewx?') and lower(s.answers->>(q->>'id')) in ('yes','no'))
+    )
+  ) safe;
+  return result;
+end $$;
+revoke all on function public.list_vendor_submissions(uuid,integer) from public, anon;
+grant execute on function public.list_vendor_submissions(uuid,integer) to authenticated;
+
+create or replace function public.set_vendor_review_status(p_submission_id uuid, p_status text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if p_status not in ('new','shortlisted','not_selected') or p_status is null then raise exception 'INVALID_STATUS'; end if;
+  update public.volunteer_submissions set review_status=p_status
+    where id=p_submission_id and public.vendor_can_review(form_id);
+  if not found then raise exception 'NOT_AUTHORIZED'; end if;
+end $$;
+revoke all on function public.set_vendor_review_status(uuid,text) from public, anon;
+grant execute on function public.set_vendor_review_status(uuid,text) to authenticated;
 
 create or replace function public.get_volunteer_photo(p_submission_id uuid) returns text
 language plpgsql stable security definer set search_path = '' as $$
