@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+
+test('vendors can review only assigned event profiles and lose access when revoked', async () => {
+  const db = new PGlite();
+  const admin='00000000-0000-0000-0000-000000000001', vendor='00000000-0000-0000-0000-000000000002', other='00000000-0000-0000-0000-000000000003';
+  const a='00000000-0000-0000-0000-000000000100', b='00000000-0000-0000-0000-000000000200';
+  const role = async (name,id='') => db.exec(`reset role; set role ${name}; select set_config('request.jwt.claim.sub','${id}',false)`);
+  try {
+    await db.exec(`create role anon; create role authenticated; create schema auth; create schema private;
+      create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
+      create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+      create function public.is_site_admin() returns boolean language sql stable security definer as $$ select auth.uid() = '${admin}'::uuid $$;
+      grant execute on function public.is_site_admin() to authenticated;`);
+    await db.exec(await readFile(new URL('../supabase/volunteer-forms.sql',import.meta.url),'utf8'));
+    await db.exec(await readFile(new URL('../supabase/vendor-access.sql',import.meta.url),'utf8'));
+    await db.query('insert into auth.users values ($1,$2,now()),($3,$4,now()),($5,$6,now())',[admin,'admin@example.com',vendor,'vendor@example.com',other,'other@example.com']);
+    await role('authenticated',admin);
+    await db.query("insert into public.volunteer_forms(id,title,status) values ($1,'One','open'),($2,'Two','open')",[a,b]);
+    await db.query('select public.manage_vendor_access($1,$2,true)',[a,'Vendor@Example.com']);
+    const list=await db.query('select * from public.list_event_vendors($1)',[a]);
+    assert.equal(list.rows[0].email,'vendor@example.com');
+    await role('anon');
+    const photo=Buffer.from('ffd8ff'+'00'.repeat(120),'hex').toString('base64');
+    for (const id of [a,b]) await db.query("select public.submit_volunteer_form($1,'Person','person@example.com','9876543210',$2,'{}'::jsonb,true)",[id,photo]);
+    await role('authenticated',vendor);
+    const forms=await db.query('select id from public.volunteer_forms');assert.deepEqual(forms.rows.map(x=>x.id),[a]);
+    const rows=await db.query('select id,form_id from public.volunteer_submissions');assert.equal(rows.rows.length,1);assert.equal(rows.rows[0].form_id,a);
+    const id=rows.rows[0].id;
+    assert.equal((await db.query('select public.get_volunteer_photo($1) as photo',[id])).rows[0].photo.replace(/\s/g,''),photo);
+    await db.query("update public.volunteer_submissions set review_status='shortlisted' where id=$1",[id]);
+    assert.equal((await db.query('select review_status from public.volunteer_submissions where id=$1',[id])).rows[0].review_status,'shortlisted');
+    assert.equal((await db.query("update public.volunteer_forms set title='changed' where id=$1 returning id",[a])).rows.length,0);
+    await assert.rejects(db.query("update public.volunteer_submissions set full_name='changed' where id=$1",[id]),/permission denied/i);
+    assert.equal((await db.query('delete from public.volunteer_submissions where id=$1 returning id',[id])).rows.length,0);
+    await assert.rejects(db.query('select public.manage_vendor_access($1,$2,true)',[b,'vendor@example.com']),/NOT_AUTHORIZED/);
+    await assert.rejects(db.query('select public.list_event_vendors($1)',[a]),/NOT_AUTHORIZED/);
+    await role('authenticated',admin);
+    const hidden=(await db.query('select id from public.volunteer_submissions where form_id=$1',[b])).rows[0].id;
+    await role('authenticated',vendor);
+    await assert.rejects(db.query('select public.get_volunteer_photo($1)',[hidden]),/NOT_AUTHORIZED/);
+    await role('authenticated',admin);
+    await db.query('select public.manage_vendor_access($1,$2,false)',[a,'vendor@example.com']);
+    await role('authenticated',vendor);
+    assert.equal((await db.query('select * from public.volunteer_submissions')).rows.length,0);
+    await assert.rejects(db.query('select public.get_volunteer_photo($1)',[id]),/NOT_AUTHORIZED/);
+    await role('authenticated',other);
+    assert.equal((await db.query('select * from public.volunteer_forms')).rows.length,0);
+  } finally {await db.close();}
+});

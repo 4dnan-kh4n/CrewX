@@ -54,6 +54,16 @@ To export an event, open **Volunteer forms → event → Volunteer data**, optio
 
 Before collecting real applications, test the entire flow using a test form: submit a test profile, verify that duplicates are blocked, check the admin card and photo, and delete the test data. Public submissions do not currently have CAPTCHA or dedicated rate limiting; monitor usage and add abuse protection before sharing links widely.
 
+## Event vendor access
+
+After `setup.sql` and `volunteer-forms.sql`, run the entire `supabase/vendor-access.sql` in the Supabase SQL Editor. Re-run it after `volunteer-forms.sql` if that script is applied again. This sets up event-specific database permissions; it does not grant any vendor access by itself.
+
+For each vendor, create a separate confirmed email/password user in Supabase Authentication → Users. Do not add them to `private.site_admins`. Give them their credentials securely and have them change any temporary password. In the CrewX admin, choose **Volunteer forms → event → Vendor access**, check that the applications can be shared, and grant access to the confirmed account's email. Share `/vendor` as the sign-in link. The same vendor can be granted access to multiple events individually; remove access in the same tab when it is no longer needed. Deleting an event also removes its access entries.
+
+Vendors can view assigned event applications, photos and answers, and update the same review status shown to admins. They cannot delete profiles, change forms or access other events. Removal blocks future requests but cannot erase information the vendor has already seen or saved. New application forms tell volunteers that event organisers or vendors may receive their details; check existing applicants' permissions before sharing older submissions.
+
+Before granting access to real applications, use separate test accounts and two test events to verify that a vendor can review only the assigned event, cannot delete or edit applications, and loses access to profiles and photos after removal.
+
 ## Blog
 
 The public article list is at `/blog`. To manage posts, sign in at `/admin` and select **Blog**. Add an article or open an existing one, then edit its title, page address, introduction, text, optional source and CrewX link. Leave a blank line between paragraphs; start a heading with `##` or a list item with `-`. Select **Show this article on the website** when it is ready, then select **Publish changes** at the top of the admin panel. Unchecked articles remain drafts. Changing an article's page address also changes its URL.
