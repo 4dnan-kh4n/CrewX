@@ -67,6 +67,11 @@ test('vendors can review only assigned event profiles and lose access when revok
     await assert.rejects(db.query('select public.get_volunteer_photo($1)',[id]),/NOT_AUTHORIZED/);
     await assert.rejects(db.query('select public.list_vendor_submissions($1,0)',[a]),/NOT_AUTHORIZED/);
     await assert.rejects(db.query("select public.set_vendor_review_status($1,'new')",[id]),/NOT_AUTHORIZED/);
+    await db.exec('reset role; create policy "Vendors read assigned submissions" on public.volunteer_submissions for select to authenticated using (true)');
+    await role('authenticated',admin);
+    assert.equal((await db.query('select public.vendor_privacy_ready() as ready')).rows[0].ready,false);
+    await assert.rejects(db.query('select public.manage_vendor_access($1,$2,true)',[a,'vendor@example.com']),/PRIVACY_SETUP_REQUIRED/);
+    await db.exec('reset role; drop policy "Vendors read assigned submissions" on public.volunteer_submissions');
     await role('authenticated',other);
     assert.equal((await db.query('select * from public.volunteer_forms')).rows.length,0);
   } finally {await db.close();}

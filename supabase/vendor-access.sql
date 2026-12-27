@@ -87,6 +87,7 @@ begin
   if target_id is null then raise exception 'USER_NOT_FOUND'; end if;
   if not exists (select 1 from public.volunteer_forms where id=p_form_id) then raise exception 'FORM_NOT_FOUND'; end if;
   if p_grant then
+    if public.vendor_privacy_ready() is not true then raise exception 'PRIVACY_SETUP_REQUIRED'; end if;
     insert into private.volunteer_vendor_access(form_id,user_id) values (p_form_id,target_id) on conflict do nothing;
   else
     delete from private.volunteer_vendor_access where form_id=p_form_id and user_id=target_id;
@@ -103,3 +104,18 @@ begin
 end $$;
 revoke all on function public.list_event_vendors(uuid) from public, anon;
 grant execute on function public.list_event_vendors(uuid) to authenticated;
+
+-- Account creation must not enable vendor access until contact masking is installed.
+create or replace function public.vendor_privacy_ready() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select public.is_site_admin() is true
+    and pg_catalog.to_regprocedure('public.list_vendor_submissions(uuid,integer)') is not null
+    and pg_catalog.to_regprocedure('public.set_vendor_review_status(uuid,text)') is not null
+    and not exists (
+      select 1 from pg_catalog.pg_policies
+      where schemaname='public' and tablename='volunteer_submissions'
+        and policyname in ('Vendors read assigned submissions','Vendors review assigned submissions')
+    );
+$$;
+revoke all on function public.vendor_privacy_ready() from public, anon;
+grant execute on function public.vendor_privacy_ready() to authenticated;
