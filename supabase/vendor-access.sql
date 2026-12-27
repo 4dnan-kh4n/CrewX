@@ -7,6 +7,18 @@ create table if not exists private.volunteer_vendor_access (
 );
 alter table private.volunteer_vendor_access enable row level security;
 revoke all on private.volunteer_vendor_access from public, anon, authenticated;
+-- Existing assignments retain their previous shortlisting rights during the upgrade.
+alter table private.volunteer_vendor_access add column if not exists can_shortlist boolean not null default true;
+create table if not exists private.vendor_accounts (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table private.vendor_accounts enable row level security;
+revoke all on private.vendor_accounts from public, anon, authenticated;
+insert into private.vendor_accounts(user_id)
+  select distinct a.user_id from private.volunteer_vendor_access a
+  where not exists (select 1 from private.site_admins s where s.user_id=a.user_id)
+  on conflict do nothing;
 
 create or replace function public.vendor_can_review(p_form_id uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
@@ -14,6 +26,13 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.vendor_can_review(uuid) from public, anon;
 grant execute on function public.vendor_can_review(uuid) to authenticated;
+
+create or replace function public.vendor_can_shortlist(p_form_id uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from private.volunteer_vendor_access a where a.form_id=p_form_id and a.user_id=auth.uid() and a.can_shortlist);
+$$;
+revoke all on function public.vendor_can_shortlist(uuid) from public, anon;
+grant execute on function public.vendor_can_shortlist(uuid) to authenticated;
 
 drop policy if exists "Vendors read assigned forms" on public.volunteer_forms;
 create policy "Vendors read assigned forms" on public.volunteer_forms for select to authenticated using (public.vendor_can_review(id));
@@ -30,6 +49,7 @@ begin
   if p_offset is null or p_offset < 0 or p_offset > 10000 then raise exception 'INVALID_OFFSET'; end if;
   select jsonb_build_object(
     'count',(select count(*) from public.volunteer_submissions where form_id=p_form_id),
+    'can_shortlist',public.vendor_can_shortlist(p_form_id),
     'rows',coalesce(jsonb_agg(jsonb_build_object(
       'id',s.id,
       'full_name',case when s.full_name ~ '^[[:alpha:] .''-]{1,120}$' then s.full_name else 'Volunteer' end,
@@ -60,7 +80,7 @@ language plpgsql security definer set search_path = '' as $$
 begin
   if p_status not in ('new','shortlisted','not_selected') or p_status is null then raise exception 'INVALID_STATUS'; end if;
   update public.volunteer_submissions set review_status=p_status
-    where id=p_submission_id and public.vendor_can_review(form_id);
+    where id=p_submission_id and public.vendor_can_shortlist(form_id);
   if not found then raise exception 'NOT_AUTHORIZED'; end if;
 end $$;
 revoke all on function public.set_vendor_review_status(uuid,text) from public, anon;
@@ -83,12 +103,13 @@ declare target_id uuid;
 begin
   if public.is_site_admin() is not true then raise exception 'NOT_AUTHORIZED'; end if;
   if p_grant is null then raise exception 'INVALID_ACTION'; end if;
-  select id into target_id from auth.users where lower(email)=lower(trim(p_email)) and email_confirmed_at is not null limit 1;
+  select u.id into target_id from auth.users u join private.vendor_accounts v on v.user_id=u.id
+    where lower(u.email)=lower(trim(p_email)) and u.email_confirmed_at is not null limit 1;
   if target_id is null then raise exception 'USER_NOT_FOUND'; end if;
   if not exists (select 1 from public.volunteer_forms where id=p_form_id) then raise exception 'FORM_NOT_FOUND'; end if;
   if p_grant then
     if public.vendor_privacy_ready() is not true then raise exception 'PRIVACY_SETUP_REQUIRED'; end if;
-    insert into private.volunteer_vendor_access(form_id,user_id) values (p_form_id,target_id) on conflict do nothing;
+    perform public.set_vendor_event_permission(p_form_id,target_id,'view');
   else
     delete from private.volunteer_vendor_access where form_id=p_form_id and user_id=target_id;
   end if;
@@ -105,12 +126,75 @@ end $$;
 revoke all on function public.list_event_vendors(uuid) from public, anon;
 grant execute on function public.list_event_vendors(uuid) to authenticated;
 
+create or replace function public.register_vendor_account(p_email text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare target_id uuid;
+begin
+  if public.is_site_admin() is not true then raise exception 'NOT_AUTHORIZED'; end if;
+  select u.id into target_id from auth.users u where lower(u.email)=lower(trim(p_email)) and u.email_confirmed_at is not null
+    and not exists (select 1 from private.site_admins s where s.user_id=u.id) limit 1;
+  if target_id is null then raise exception 'VENDOR_NOT_FOUND'; end if;
+  insert into private.vendor_accounts(user_id) values (target_id) on conflict do nothing;
+  return target_id;
+end $$;
+revoke all on function public.register_vendor_account(text) from public, anon;
+grant execute on function public.register_vendor_account(text) to authenticated;
+
+create or replace function public.list_vendor_accounts() returns table(user_id uuid,email text,created_at timestamptz)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if public.is_site_admin() is not true then raise exception 'NOT_AUTHORIZED'; end if;
+  return query select v.user_id,u.email::text,v.created_at from private.vendor_accounts v join auth.users u on u.id=v.user_id
+    where not exists (select 1 from private.site_admins s where s.user_id=v.user_id) order by lower(u.email);
+end $$;
+revoke all on function public.list_vendor_accounts() from public, anon;
+grant execute on function public.list_vendor_accounts() to authenticated;
+
+create or replace function public.get_vendor_account(p_user_id uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select public.is_site_admin() is true and exists (
+    select 1 from private.vendor_accounts v where v.user_id=p_user_id
+      and not exists (select 1 from private.site_admins s where s.user_id=v.user_id)
+  );
+$$;
+revoke all on function public.get_vendor_account(uuid) from public, anon;
+grant execute on function public.get_vendor_account(uuid) to authenticated;
+
+create or replace function public.set_vendor_event_permission(p_form_id uuid,p_user_id uuid,p_permission text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if public.is_site_admin() is not true then raise exception 'NOT_AUTHORIZED'; end if;
+  if p_permission is null or p_permission not in ('view','shortlist','remove') then raise exception 'INVALID_PERMISSION'; end if;
+  if not exists (select 1 from public.volunteer_forms where id=p_form_id) then raise exception 'FORM_NOT_FOUND'; end if;
+  if p_permission='remove' then
+    delete from private.volunteer_vendor_access where form_id=p_form_id and user_id=p_user_id;
+    return;
+  end if;
+  if public.vendor_privacy_ready() is not true then raise exception 'PRIVACY_SETUP_REQUIRED'; end if;
+  if public.get_vendor_account(p_user_id) is not true then raise exception 'VENDOR_NOT_FOUND'; end if;
+  insert into private.volunteer_vendor_access(form_id,user_id,can_shortlist) values (p_form_id,p_user_id,p_permission='shortlist')
+    on conflict (form_id,user_id) do update set can_shortlist=excluded.can_shortlist;
+end $$;
+revoke all on function public.set_vendor_event_permission(uuid,uuid,text) from public, anon;
+grant execute on function public.set_vendor_event_permission(uuid,uuid,text) to authenticated;
+
+create or replace function public.list_event_vendor_rights(p_form_id uuid) returns table(user_id uuid,email text,can_shortlist boolean)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if public.is_site_admin() is not true then raise exception 'NOT_AUTHORIZED'; end if;
+  return query select a.user_id,u.email::text,a.can_shortlist from private.volunteer_vendor_access a join auth.users u on u.id=a.user_id
+    join private.vendor_accounts v on v.user_id=a.user_id where a.form_id=p_form_id order by lower(u.email);
+end $$;
+revoke all on function public.list_event_vendor_rights(uuid) from public, anon;
+grant execute on function public.list_event_vendor_rights(uuid) to authenticated;
+
 -- Account creation must not enable vendor access until contact masking is installed.
 create or replace function public.vendor_privacy_ready() returns boolean
 language sql stable security definer set search_path = '' as $$
   select public.is_site_admin() is true
     and pg_catalog.to_regprocedure('public.list_vendor_submissions(uuid,integer)') is not null
     and pg_catalog.to_regprocedure('public.set_vendor_review_status(uuid,text)') is not null
+    and pg_catalog.to_regprocedure('public.set_vendor_event_permission(uuid,uuid,text)') is not null
     and not exists (
       select 1 from pg_catalog.pg_policies
       where schemaname='public' and tablename='volunteer_submissions'

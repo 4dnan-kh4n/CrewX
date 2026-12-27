@@ -1,44 +1,25 @@
-import { test } from 'node:test';
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { makeVendorCreateHandler } from '../api/vendor-create.js';
-
-const env={VITE_SUPABASE_URL:'https://example.supabase.co',VITE_SUPABASE_PUBLISHABLE_KEY:'public-key',SUPABASE_SECRET_KEY:'server-only-key'};
-const body={email:' Vendor@Example.com ',password:'long-secret-password',formId:'00000000-0000-0000-0000-000000000100',sharingConfirmed:true,emailConfirmed:true};
-function fixture(options={}) {
+import {makeVendorManageHandler} from '../api/vendor-manage.js';
+const env={VITE_SUPABASE_URL:'https://example.supabase.co',VITE_SUPABASE_PUBLISHABLE_KEY:'public',SUPABASE_SECRET_KEY:'secret'};
+const vendorId='00000000-0000-0000-0000-000000000002';
+const body={action:'create',email:' Vendor@Example.com ',password:'long-secret-password',emailConfirmed:true};
+function fixture(options={}){
   const calls=[];
-  const client=(_url,key) => {
-    calls.push(['client',key]);
-    if (key===env.SUPABASE_SECRET_KEY) return {auth:{admin:{createUser:async attrs=>{calls.push(['create',attrs]);return options.duplicate?{error:{code:'email_exists'}}:{data:{user:{id:'vendor-id'}}};}}}};
-    return {
-      auth:{getUser:async token=>{calls.push(['verify',token]);return options.badToken?{error:{}}:{data:{user:{id:'admin-id'}}};}},
-      rpc:async (name,args)=>{calls.push(['rpc',name,args]); if(name==='is_site_admin') return {data:!options.notAdmin}; if(name==='vendor_privacy_ready') return {data:!options.privacyNotReady}; if(name==='list_event_vendors') return options.setupError?{error:{}}:{data:[]}; if(name==='manage_vendor_access') {if(options.grantThrows) throw new Error('offline');return options.grantError?{error:{}}:{data:null};} throw new Error('unexpected rpc');},
-      from:name=>({select:()=>({eq:()=>({maybeSingle:async()=>{calls.push(['form',name]);return options.noForm?{data:null}:{data:{id:body.formId}};}})})}),
-    };
-  };
-  let status, payload; const headers={};
-  const res={setHeader:(k,v)=>{headers[k]=v;return res;},status:n=>{status=n;return res;},json:x=>{payload=x;return res;}};
-  const run=async (request={})=>{await makeVendorCreateHandler({client,env})( {method:'POST',headers:{authorization:'Bearer valid-token'},body,...request},res);return {status,payload,headers,calls};};
-  return {run,calls};
+  const client=(_url,key)=>{calls.push(['client',key]);if(key===env.SUPABASE_SECRET_KEY)return {auth:{admin:{createUser:async attrs=>{calls.push(['create',attrs]);return options.duplicate?{error:{code:'email_exists'}}:{data:{user:{id:vendorId}}};},updateUserById:async(id,attrs)=>{calls.push(['update',id,attrs]);return {data:{}};}}}};
+    return {auth:{getUser:async()=>options.badToken?{error:{}}:{data:{user:{id:'admin'}}}},rpc:async(name,args)=>{calls.push(['rpc',name,args]);if(name==='is_site_admin')return {data:!options.notAdmin};if(name==='vendor_privacy_ready')return {data:!options.notReady};if(name==='get_vendor_account')return {data:!options.notVendor};if(name==='register_vendor_account'){if(options.registerFails)throw Error('offline');return {data:vendorId};}throw Error('unexpected');}};};
+  let status,payload;const res={setHeader:()=>res,status:n=>{status=n;return res;},json:x=>{payload=x;return res;}};
+  return {run:async(request={})=>{await makeVendorManageHandler({client,env})({method:'POST',headers:{authorization:'Bearer token'},body,...request},res);return {status,payload,calls};}};
 }
-
-test('only a verified site admin can create an account and grant an existing event',async()=>{
-  for(const config of [{badToken:true},{notAdmin:true},{privacyNotReady:true},{noForm:true},{setupError:true}]) {
-    const result=await fixture(config).run();
-    assert.ok(result.status>=400);assert.equal(result.calls.some(call=>call[0]==='create'),false);
-    assert.equal(result.calls.some(call=>call[0]==='client' && call[1]===env.SUPABASE_SECRET_KEY),false);
-  }
-  const result=await fixture().run();
-  assert.equal(result.status,201);assert.equal(result.payload.granted,true);
-  assert.deepEqual(result.calls.find(call=>call[0]==='create')[1],{email:'vendor@example.com',password:body.password,email_confirm:true});
-  assert.deepEqual(result.calls.find(call=>call[1]==='manage_vendor_access')[2],{p_form_id:body.formId,p_email:'vendor@example.com',p_grant:true});
-  assert.equal(JSON.stringify(result.payload).includes(body.password),false);assert.equal(result.headers['Cache-Control'],'no-store');
+test('account management requires a verified admin and registered target',async()=>{
+  for(const config of [{badToken:true},{notAdmin:true},{notReady:true}]){const r=await fixture(config).run();assert.ok(r.status>=400);assert.equal(r.calls.some(c=>c[0]==='client' && c[1]==='secret'),false);}
+  const denied=await fixture({notVendor:true}).run({body:{action:'password',userId:vendorId,password:'long-secret-password'}});assert.equal(denied.status,403);assert.equal(denied.calls.some(c=>c[0]==='update'),false);
+  const result=await fixture().run();assert.equal(result.status,201);assert.equal(result.payload.registered,true);assert.equal(result.calls.find(c=>c[0]==='create')[1].email,'vendor@example.com');assert.equal(JSON.stringify(result.payload).includes(body.password),false);
+  const change=await fixture().run({body:{action:'password',userId:vendorId,password:'another-long-password'}});assert.equal(change.status,200);assert.deepEqual(change.calls.find(c=>c[0]==='update').slice(1),[vendorId,{password:'another-long-password'}]);
+  const email=await fixture().run({body:{action:'email',userId:vendorId,email:'new@example.com',emailConfirmed:true}});assert.deepEqual(email.calls.find(c=>c[0]==='update').slice(1),[vendorId,{email:'new@example.com',email_confirm:true}]);
 });
-
-test('invalid requests, duplicates and partial failures do not misrepresent access',async()=>{
-  assert.equal((await fixture().run({method:'GET'})).status,405);
-  assert.equal((await fixture().run({headers:{}})).status,401);
-  assert.equal((await fixture().run({body:{...body,sharingConfirmed:false}})).status,400);
-  assert.equal((await fixture().run({body:{...body,password:'short'}})).status,400);
-  const duplicate=await fixture({duplicate:true}).run();assert.equal(duplicate.status,409);assert.equal(duplicate.calls.some(call=>call[1]==='manage_vendor_access'),false);
-  for(const config of [{grantError:true},{grantThrows:true}]) {const result=await fixture(config).run();assert.equal(result.payload.created,true);assert.equal(result.payload.granted,false);}
+test('invalid data, duplicates and registration failures are reported safely',async()=>{
+  assert.equal((await fixture().run({method:'GET'})).status,405);assert.equal((await fixture().run({headers:{}})).status,401);
+  assert.equal((await fixture().run({body:{...body,emailConfirmed:false}})).status,400);assert.equal((await fixture().run({body:{...body,password:'short'}})).status,400);
+  assert.equal((await fixture({duplicate:true}).run()).status,409);const partial=await fixture({registerFails:true}).run();assert.equal(partial.payload.created,true);assert.equal(partial.payload.registered,false);
 });

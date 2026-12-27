@@ -11,6 +11,7 @@ test('vendors can review only assigned event profiles and lose access when revok
   try {
     await db.exec(`create role anon; create role authenticated; create schema auth; create schema private;
       create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
+      create table private.site_admins(user_id uuid primary key references auth.users(id));
       create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
       create function public.is_site_admin() returns boolean language sql stable security definer as $$ select auth.uid() = '${admin}'::uuid $$;
       grant execute on function public.is_site_admin() to authenticated;`);
@@ -20,10 +21,14 @@ test('vendors can review only assigned event profiles and lose access when revok
     await db.exec(await readFile(new URL('../supabase/vendor-access.sql',import.meta.url),'utf8'));
     await db.exec(await readFile(new URL('../supabase/vendor-access.sql',import.meta.url),'utf8'));
     await db.query('insert into auth.users values ($1,$2,now()),($3,$4,now()),($5,$6,now())',[admin,'admin@example.com',vendor,'vendor@example.com',other,'other@example.com']);
+    await db.query('insert into private.site_admins values ($1)',[admin]);
     await role('authenticated',admin);
     const questions=[{id:'city',label:'Current City',type:'short',required:false,options:[]},{id:'age',label:'Age',type:'short',required:false,options:[]},{id:'notes',label:'Previous experience',type:'long',required:false,options:[]}];
     await db.query("insert into public.volunteer_forms(id,title,status,questions) values ($1,'One','open',$3::jsonb),($2,'Two','open',$3::jsonb)",[a,b,JSON.stringify(questions)]);
-    await db.query('select public.manage_vendor_access($1,$2,true)',[a,'Vendor@Example.com']);
+    await db.query('select public.register_vendor_account($1)',['Vendor@Example.com']);
+    await assert.rejects(db.query('select public.register_vendor_account($1)',['admin@example.com']),/VENDOR_NOT_FOUND/);
+    assert.equal((await db.query('select public.get_vendor_account($1) as ok',[admin])).rows[0].ok,false);
+    await db.query("select public.set_vendor_event_permission($1,$2,'view')",[a,vendor]);
     const list=await db.query('select * from public.list_event_vendors($1)',[a]);
     assert.equal(list.rows[0].email,'vendor@example.com');
     await role('anon');
@@ -45,6 +50,11 @@ test('vendors can review only assigned event profiles and lose access when revok
     assert.equal(disguised.rows[0].full_name,'Volunteer');
     assert.equal(JSON.stringify(disguised).includes('9876543210'),false);assert.equal(JSON.stringify(disguised).includes('person@example.com'),false);
     assert.equal((await db.query('select public.get_volunteer_photo($1) as photo',[id])).rows[0].photo.replace(/\s/g,''),photo);
+    assert.equal(result.can_shortlist,false);
+    await assert.rejects(db.query("select public.set_vendor_review_status($1,'shortlisted')",[id]),/NOT_AUTHORIZED/);
+    await role('authenticated',admin);
+    await db.query("select public.set_vendor_event_permission($1,$2,'shortlist')",[a,vendor]);
+    await role('authenticated',vendor);
     await db.query("select public.set_vendor_review_status($1,'shortlisted')",[id]);
     assert.equal((await db.query('select public.list_vendor_submissions($1,0) as profiles',[a])).rows[0].profiles.rows[0].review_status,'shortlisted');
     assert.equal((await db.query("update public.volunteer_forms set title='changed' where id=$1 returning id",[a])).rows.length,0);
@@ -61,7 +71,12 @@ test('vendors can review only assigned event profiles and lose access when revok
     await assert.rejects(db.query('select public.list_vendor_submissions($1,0)',[b]),/NOT_AUTHORIZED/);
     await assert.rejects(db.query("select public.set_vendor_review_status($1,'shortlisted')",[hidden]),/NOT_AUTHORIZED/);
     await role('authenticated',admin);
-    await db.query('select public.manage_vendor_access($1,$2,false)',[a,'vendor@example.com']);
+    await db.query("select public.set_vendor_event_permission($1,$2,'view')",[a,vendor]);
+    await role('authenticated',vendor);
+    assert.equal((await db.query('select public.list_vendor_submissions($1,0) as profiles',[a])).rows[0].profiles.can_shortlist,false);
+    await assert.rejects(db.query("select public.set_vendor_review_status($1,'new')",[id]),/NOT_AUTHORIZED/);
+    await role('authenticated',admin);
+    await db.query("select public.set_vendor_event_permission($1,$2,'remove')",[a,vendor]);
     await role('authenticated',vendor);
     assert.equal((await db.query('select * from public.volunteer_submissions')).rows.length,0);
     await assert.rejects(db.query('select public.get_volunteer_photo($1)',[id]),/NOT_AUTHORIZED/);
@@ -70,9 +85,30 @@ test('vendors can review only assigned event profiles and lose access when revok
     await db.exec('reset role; create policy "Vendors read assigned submissions" on public.volunteer_submissions for select to authenticated using (true)');
     await role('authenticated',admin);
     assert.equal((await db.query('select public.vendor_privacy_ready() as ready')).rows[0].ready,false);
-    await assert.rejects(db.query('select public.manage_vendor_access($1,$2,true)',[a,'vendor@example.com']),/PRIVACY_SETUP_REQUIRED/);
+    await assert.rejects(db.query("select public.set_vendor_event_permission($1,$2,'view')",[a,vendor]),/PRIVACY_SETUP_REQUIRED/);
     await db.exec('reset role; drop policy "Vendors read assigned submissions" on public.volunteer_submissions');
     await role('authenticated',other);
     assert.equal((await db.query('select * from public.volunteer_forms')).rows.length,0);
+  } finally {await db.close();}
+});
+
+test('existing vendor assignments keep their earlier rights after upgrading', async () => {
+  const db=new PGlite();
+  try {
+    await db.exec(`create role anon; create role authenticated; create schema auth; create schema private;
+      create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
+      create table private.site_admins(user_id uuid primary key references auth.users(id));
+      create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+      create function public.is_site_admin() returns boolean language sql stable security definer as $$ select auth.uid() = '00000000-0000-0000-0000-000000000001'::uuid $$;
+      grant execute on function public.is_site_admin() to authenticated;`);
+    await db.exec(await readFile(new URL('../supabase/volunteer-forms.sql',import.meta.url),'utf8'));
+    await db.exec(`insert into auth.users values ('00000000-0000-0000-0000-000000000002','vendor@example.com',now());
+      insert into public.volunteer_forms(id,title) values ('00000000-0000-0000-0000-000000000100','Event');
+      create table private.volunteer_vendor_access(form_id uuid references public.volunteer_forms(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,created_at timestamptz not null default now(),primary key(form_id,user_id));
+      insert into private.volunteer_vendor_access(form_id,user_id) values ('00000000-0000-0000-0000-000000000100','00000000-0000-0000-0000-000000000002');`);
+    await db.exec(await readFile(new URL('../supabase/vendor-access.sql',import.meta.url),'utf8'));
+    const existing=await db.query('select can_shortlist from private.volunteer_vendor_access');
+    assert.equal(existing.rows[0].can_shortlist,true);
+    assert.equal((await db.query('select count(*)::int as n from private.vendor_accounts')).rows[0].n,1);
   } finally {await db.close();}
 });
