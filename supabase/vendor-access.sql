@@ -39,8 +39,17 @@ create policy "Vendors read assigned forms" on public.volunteer_forms for select
 drop policy if exists "Vendors read assigned submissions" on public.volunteer_submissions;
 drop policy if exists "Vendors review assigned submissions" on public.volunteer_submissions;
 
--- Never give vendors table access: even hidden columns can be requested directly.
--- A narrow allowlist also keeps custom free-text answers from leaking contact details.
+-- Redact common contact formats before any text is returned to a vendor.
+-- Obfuscated contact details and text in photos cannot be detected reliably.
+create or replace function private.redact_vendor_text(p_text text) returns text
+language sql immutable set search_path = '' as $$
+  select pg_catalog.regexp_replace(
+    pg_catalog.regexp_replace(coalesce(p_text,''), '[[:alnum:]._%+\-]+[[:space:]]*@[[:space:]]*[[:alnum:].\-]+\.[[:alpha:]]{2,}', '[email hidden]', 'gi'),
+    '(\+?[0-9][ ()-]*){9,14}[0-9]', '[phone hidden]', 'g');
+$$;
+revoke all on function private.redact_vendor_text(text) from public, anon, authenticated;
+
+-- Never give vendors table access: all masking happens inside this restricted function.
 create or replace function public.list_vendor_submissions(p_form_id uuid, p_offset integer default 0) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare result jsonb;
@@ -53,22 +62,21 @@ begin
     'rows',coalesce(jsonb_agg(jsonb_build_object(
       'id',s.id,
       'full_name',case when s.full_name ~ '^[[:alpha:] .''-]{1,120}$' then s.full_name else 'Volunteer' end,
+      'email','***@***.***', 'phone','XXXXXX'||right(s.phone,4),
       'review_status',s.review_status,'created_at',s.created_at,
       'questions_snapshot',safe.questions,'answers',safe.answers
     ) order by s.created_at desc, s.id desc),'[]'::jsonb)
   ) into result
   from (select * from public.volunteer_submissions where form_id=p_form_id order by created_at desc,id desc limit 24 offset p_offset) s
   cross join lateral (
-    select coalesce(jsonb_agg(jsonb_build_object('id','safe-'||ordinal,'label',q->>'label')),'[]'::jsonb) as questions,
-           coalesce(jsonb_object_agg('safe-'||ordinal,s.answers->(q->>'id')),'{}'::jsonb) as answers
+    select coalesce(jsonb_agg(jsonb_build_object('id','safe-'||ordinal,'label',private.redact_vendor_text(q->>'label')) order by ordinal),'[]'::jsonb) as questions,
+           coalesce(jsonb_object_agg('safe-'||ordinal,case
+             when s.answers->(q->>'id') is null or s.answers->(q->>'id') = 'null'::jsonb then 'null'::jsonb
+             when lower(q->>'label') ~ '(e-?mail|mobile|phone|telephone|whats.?app|contact)' then to_jsonb('[contact hidden]'::text)
+             when jsonb_typeof(s.answers->(q->>'id'))='string' then to_jsonb(private.redact_vendor_text(s.answers->>(q->>'id')))
+             when jsonb_typeof(s.answers->(q->>'id'))='array' then (select coalesce(jsonb_agg(private.redact_vendor_text(item #>> '{}') order by n),'[]'::jsonb) from jsonb_array_elements(s.answers->(q->>'id')) with ordinality as entry(item,n))
+             else to_jsonb('[answer hidden]'::text) end),'{}'::jsonb) as answers
     from jsonb_array_elements(s.questions_snapshot) with ordinality as question(q,ordinal)
-    where jsonb_typeof(s.answers->(q->>'id'))='string' and (
-      (lower(trim(q->>'label')) ~ '^age[?]?$' and s.answers->>(q->>'id') ~ '^[0-9]{1,2}$') or
-      (lower(trim(q->>'label')) ~ '^height( \(in cms\))?[?]?$' and s.answers->>(q->>'id') ~ '^[0-9]{2,3}(\.[0-9])?$') or
-      (lower(trim(q->>'label')) ~ '^gender[?]?$' and lower(s.answers->>(q->>'id')) in ('male','female','other','prefer not to say')) or
-      (lower(trim(q->>'label')) ~ '^(current |your |home )?(city|town)( of residence)?[?]?$' and s.answers->>(q->>'id') ~ '^[[:alpha:] .''-]{1,60}$') or
-      (lower(trim(q->>'label')) in ('do you have previous event experience?','have you previously worked with crewx?') and lower(s.answers->>(q->>'id')) in ('yes','no'))
-    )
   ) safe;
   return result;
 end $$;
