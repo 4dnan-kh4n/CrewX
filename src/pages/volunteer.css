@@ -100,3 +100,5 @@
 .vendor-header-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.vendor-password{margin-bottom:32px}.vendor-password h2{margin-bottom:18px}.vendor-password p{margin:0 0 15px}.vendor-header-actions button{min-height:44px}@media(max-width:400px){.vendor-header-actions button{font-size:12px;padding:10px}}
 
 .vendor-picker{border:1px solid #555;border-radius:4px;margin:12px 0 20px}.vendor-picker summary{cursor:pointer;padding:13px;min-height:48px}.vendor-picker>div{border-top:1px solid #444;padding:14px;max-height:220px;overflow:auto}.vendor-picker .va-check{padding:6px 0}.vendor-manage-entry{display:grid;gap:12px;width:100%;min-width:0}.vendor-manage-entry strong{overflow-wrap:anywhere}.vendor-manage-entry label{margin:0}.vendor-manage-entry select{max-width:330px}.vendor-edit{border-top:1px solid #444;padding-top:16px}.vendor-edit-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.va-vendor-list li{align-items:start}
+
+@media(max-width:420px){.va-tabs{flex-wrap:wrap;overflow:visible;gap:0 16px}.va-tabs button{padding:11px 2px}}

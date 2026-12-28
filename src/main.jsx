@@ -109,6 +109,10 @@ function App() {const { value: contentValue, content } = useSiteContent();
   </div>;
 }
 
+function NotFoundPage() {
+  return <main className="admin-login"><div className="admin-login-box"><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Page not found</h1><p>We couldn’t find that page. You can return to the homepage.</p><Link className="button" to="/">Back to homepage <Arrow direction="upRight" /></Link></div></main>;
+}
+
 const pageMetadata = {
   '/': ['CrewX | Event Manpower & On-Ground Support in Bhopal & Indore', 'CrewX Workforce Solutions & Events provides experienced event manpower, volunteers, production, hospitality and on-ground event support across Bhopal and Indore.'],
   '/events': ['Events in Bhopal | CrewX Workforce Solution', 'Find CrewX event and crew opportunity updates in Bhopal and across Madhya Pradesh.'],
@@ -120,10 +124,12 @@ function PageMetadata() {
   const { pathname } = useLocation();
   const { value: contentValue, content, loading } = useSiteContent();
   useEffect(() => {
-    const isArticle = pathname.startsWith('/blog/');
-    const article = isArticle ? publicBlogPosts(content.blogPosts).find(post => pathname === `/blog/${post.slug}`) : null;
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+    const isArticle = normalizedPath.startsWith('/blog/');
+    const isUnknown = !pageMetadata[normalizedPath] && !isArticle && !['/admin','/admin/reset-password','/vendor','/events/nucleya-live-bhopal'].includes(normalizedPath) && !/^\/apply\/[^/]+$/.test(normalizedPath);
+    const article = isArticle ? publicBlogPosts(content.blogPosts).find(post => normalizedPath === `/blog/${post.slug}`) : null;
     if (isArticle && !article && loading) return;
-    const [title, description] = article ? [`${article.title} | CrewX Blog`, article.excerpt || 'Practical event guidance from CrewX.'] : isArticle ? ['Article not found | CrewX', 'This article is not available.'] : pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname.startsWith('/apply/') ? ['Volunteer registration | CrewX', 'Register to join the event crew.'] : pathname.startsWith('/vendor') ? ['Vendor portal | CrewX', 'Private event volunteer review.'] : pathname.startsWith('/admin') ? ['Admin | CrewX', 'CrewX website administration.'] : pageMetadata[pathname] || pageMetadata['/'];
+    const [title, description] = article ? [`${article.title} | CrewX Blog`, article.excerpt || 'Practical event guidance from CrewX.'] : isArticle ? ['Article not found | CrewX', 'This article is not available.'] : pathname === '/' ? [contentValue('seo_home_title'), contentValue('seo_home_description')] : pathname.startsWith('/apply/') ? ['Volunteer registration | CrewX', 'Register to join the event crew.'] : pathname.startsWith('/vendor') ? ['Vendor portal | CrewX', 'Private event volunteer review.'] : pathname.startsWith('/admin') ? ['Admin | CrewX', 'CrewX website administration.'] : isUnknown ? ['Page not found | CrewX', 'This page is not available.'] : pageMetadata[normalizedPath] || pageMetadata['/'];
     document.title = title;
     document.querySelector('meta[name="description"]').setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
@@ -132,14 +138,14 @@ function PageMetadata() {
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {canonical = document.createElement('link');canonical.rel = 'canonical';document.head.appendChild(canonical);}
-    canonical.href = `https://teamcrewx.vercel.app${pageMetadata[pathname] || isArticle ? pathname : '/'}`;
+    canonical.href = `https://teamcrewx.vercel.app${pageMetadata[normalizedPath] || isArticle ? normalizedPath : '/'}`;
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical.href);
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
-    robots.content = (pathname.startsWith('/admin') || pathname.startsWith('/vendor') || pathname.startsWith('/apply/') || (isArticle && !article)) ? 'noindex, nofollow' : 'index, follow';
+    robots.content = (pathname.startsWith('/admin') || pathname.startsWith('/vendor') || pathname.startsWith('/apply/') || isUnknown || (isArticle && !article)) ? 'noindex, nofollow' : 'index, follow';
     document.querySelector('meta[property="og:type"]')?.setAttribute('content', article ? 'article' : 'website');
   }, [pathname, contentValue, content.blogPosts, loading]);
   return null;
 }
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollManager /><ClickFeedback /><Routes><Route path='/' element={<App />} /><Route path='/blog' element={<BlogIndex />} /><Route path='/blog/:slug' element={<BlogArticle />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/apply/:formId' element={<VolunteerForm />} /><Route path='/join' element={<JoinPage />} /><Route path='/vendor' element={<VendorPortal />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /></Routes></SiteContentProvider></BrowserRouter>);
+createRoot(document.getElementById('root')).render(<BrowserRouter><SiteContentProvider><PageMetadata /><ScrollManager /><ClickFeedback /><Routes><Route path='/' element={<App />} /><Route path='/blog' element={<BlogIndex />} /><Route path='/blog/:slug' element={<BlogArticle />} /><Route path='/events' element={<EventsPage />} /><Route path='/events/past' element={<PastEventsPage />} /><Route path='/events/nucleya-live-bhopal' element={<Navigate to='/events' replace />} /><Route path='/apply/:formId' element={<VolunteerForm />} /><Route path='/join' element={<JoinPage />} /><Route path='/vendor' element={<VendorPortal />} /><Route path='/admin' element={<AdminPage />} /><Route path='/admin/reset-password' element={<ResetPassword />} /><Route path='*' element={<NotFoundPage />} /></Routes></SiteContentProvider></BrowserRouter>);

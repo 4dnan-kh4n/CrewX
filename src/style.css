@@ -90,3 +90,5 @@
   .events-page .event-navigation,.past-events-page .event-navigation{margin-bottom:32px}
   .events-page h1,.past-events-page h1{font-size:clamp(38px,10vw,52px)}
 }
+
+@media(max-width:380px){.event-header{gap:8px}.event-header .brand{font-size:25px}.event-header .brand small{font-size:8px}.event-header nav{font-size:11px;gap:8px;white-space:nowrap}}
