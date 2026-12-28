@@ -3,6 +3,7 @@ import { supabase } from '../content/supabase';
 import { QUESTION_TYPES } from '../content/volunteerForms';
 import './volunteer.css';
 import VendorAccess from './VendorAccess';
+import { clearNavigation, formNavigationKey, readNavigation, writeNavigation } from '../content/navigationMemory';
 
 const fresh = () => ({ title:'', description:'', status:'closed', questions:[] });
 const prepare = form => ({...form, questions:form.questions.map(q => ({...q, optionsText:(q.options || []).join('\n')}))});
@@ -35,7 +36,7 @@ export function VolunteerDetails({ row, photo, error, onClose, onStatus, onDelet
   return <><dialog data-lenis-prevent className="va-volunteer-dialog" ref={dialog} onClose={onClose} aria-labelledby="va-volunteer-title"><div className="va-dialog-header"><div><span className="va-kicker">VOLUNTEER DETAILS</span><h2 id="va-volunteer-title">{row.full_name}</h2></div><button type="button" className="va-dialog-close" autoFocus onClick={() => dialog.current?.close()} aria-label="Close volunteer details">×</button></div><div className="va-dialog-profile">{photo ? <button type="button" className="va-photo-button" onClick={() => setPhotoOpen(true)} aria-label={`View full photo of ${row.full_name}`}><img src={`data:image/jpeg;base64,${photo}`} alt=""/><span>View photo</span></button> : <div className="va-photo-missing">Photo unavailable</div>}<div>{row.phone && <p><strong>Mobile</strong><br/>{row.phone}</p>}{row.email && <p><strong>Email</strong><br/>{row.email}</p>}<p><strong>Registered on</strong><br/>{new Date(row.created_at).toLocaleString('en-IN')}</p></div></div><div className="va-dialog-answers">{(row.questions_snapshot || []).map(q=><div className="va-answer" key={q.id}><strong>{q.label}</strong><p>{Array.isArray(row.answers[q.id]) ? row.answers[q.id].join(', ') : row.answers[q.id] || '—'}</p></div>)}</div><label className="va-status">Review status<select value={row.review_status} disabled={readOnly} onChange={e=>onStatus(row.id,e.target.value)}><option value="new">New</option><option value="shortlisted">Shortlisted</option><option value="not_selected">Not selected</option></select></label>{error && <p className="admin-error" role="alert">{error}</p>}{onDelete && <button type="button" className="admin-remove va-delete-volunteer" disabled={deleting} onClick={remove}>{deleting ? 'Deleting…' : 'Delete volunteer'}</button>}</dialog>{photoOpen && photo && <PhotoDialog photo={photo} name={row.full_name} onClose={() => setPhotoOpen(false)} />}</>;
 }
 
-export default function VolunteerFormsAdmin({ onDirtyChange }) {
+export default function VolunteerFormsAdmin({ onDirtyChange, userId }) {
   const [forms,setForms] = useState([]); const [selected,setSelected] = useState(null);
   const [draft,setDraft] = useState(null); const [tab,setTab] = useState('setup');
   const [rows,setRows] = useState([]); const [photos,setPhotos] = useState({}); const [page,setPage] = useState(0); const [count,setCount] = useState(0);
@@ -49,6 +50,8 @@ export default function VolunteerFormsAdmin({ onDirtyChange }) {
   const [exportProgress,setExportProgress] = useState('');
   const [exportFile,setExportFile] = useState(null);
   const exportController = useRef(null);
+  const navigationKey = formNavigationKey(userId);
+  const restoreLocation = useRef(readNavigation(navigationKey));
   useEffect(() => () => exportController.current?.abort(), []);
   useEffect(() => () => { if (exportFile) URL.revokeObjectURL(exportFile.url); }, [exportFile]);
   function cancelExport() { exportController.current?.abort(); exportController.current = null; setExporting(false); setExportProgress(''); setExportFile(null); }
@@ -58,7 +61,17 @@ export default function VolunteerFormsAdmin({ onDirtyChange }) {
   useEffect(() => { const warn = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload',warn); return () => window.removeEventListener('beforeunload',warn); },[dirty]);
   async function loadForms() {
     const {data,error:err} = await supabase.from('volunteer_forms').select('*').order('created_at',{ascending:false});
-    if (err) setError('Could not load forms. Check that the volunteer forms database setup is complete.'); else setForms(data || []);
+    if (err) {setError('Could not load forms. Check that the volunteer forms database setup is complete.');return;}
+    const available = data || []; setForms(available);
+    const saved = restoreLocation.current; restoreLocation.current = null;
+    if (saved?.formId) {
+      const form = available.find(item => item.id === saved.formId);
+      if (form) {
+        setSelected(form); setDraft(prepare(form));
+        setTab(['setup','responses','vendors'].includes(saved.tab) ? saved.tab : 'setup');
+        setPage(Number.isSafeInteger(saved.page) && saved.page >= 0 && saved.page <= 10000 ? saved.page : 0);
+      } else { clearNavigation(navigationKey); setMessage('That event form is no longer available.'); }
+    }
   }
   useEffect(() => { loadForms(); },[]);
   useEffect(() => {
@@ -75,8 +88,9 @@ export default function VolunteerFormsAdmin({ onDirtyChange }) {
     }
     load(); return () => {active=false;};
   },[selected?.id,tab,page,revision]);
-  function leave() { if (dirty && !window.confirm('Discard unsaved form changes?')) return; cancelExport(); setSelected(null); setDraft(null); setDirty(false); setError(''); setMessage(''); }
-  function select(form) { cancelExport(); setSelected(form); setDraft(prepare(form)); setTab('setup'); setPage(0); setDirty(false); setError(''); setMessage(''); }
+  useEffect(() => { if (selected?.id) writeNavigation(navigationKey,{formId:selected.id,tab,page}); },[navigationKey,selected?.id,tab,page]);
+  function leave() { if (dirty && !window.confirm('Discard unsaved form changes?')) return; restoreLocation.current=null; clearNavigation(navigationKey); cancelExport(); setSelected(null); setDraft(null); setDirty(false); setError(''); setMessage(''); }
+  function select(form) { restoreLocation.current=null; if (!form.id) clearNavigation(navigationKey); cancelExport(); setSelected(form); setDraft(prepare(form)); setTab('setup'); setPage(0); setDirty(false); setError(''); setMessage(''); }
   function add() {select({...fresh(), id:null});}
   function changeQuestion(id,changes) {update({questions:draft.questions.map(q => q.id === id ? {...q,...changes} : q)});}
   async function save(event) {
@@ -93,7 +107,7 @@ export default function VolunteerFormsAdmin({ onDirtyChange }) {
   async function removeForm() {
     if (!window.confirm('Delete this form and ALL its volunteer data and photos? This cannot be undone.')) return;
     setBusy(true); const {error:err} = await supabase.from('volunteer_forms').delete().eq('id',selected.id); setBusy(false);
-    if (err) {setError('Could not delete the form. Please try again.');return;} setDirty(false); setSelected(null); setDraft(null); setMessage('Form and its data deleted.'); await loadForms();
+    if (err) {setError('Could not delete the form. Please try again.');return;} clearNavigation(navigationKey); setDirty(false); setSelected(null); setDraft(null); setMessage('Form and its data deleted.'); await loadForms();
   }
   async function removeResponses(id) {
     if (!window.confirm(id ? 'Delete this volunteer and their photo? This cannot be undone.' : 'Delete ALL volunteer data and photos for this event? This cannot be undone.')) return false;
