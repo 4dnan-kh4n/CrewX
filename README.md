@@ -41,6 +41,8 @@ The editor needs a Supabase project. Until it is configured, the public site kee
 
 The editor supports website text, links, images, counts, and the service and event lists. Image uploads accept JPG, PNG and WebP up to 5 MB. Test the login, publishing, image upload and access policies in the configured Supabase project before relying on it. Change the initially shared password in Supabase before using the admin on a live site.
 
+The admin and vendor pages keep the Supabase session across reloads and refresh access tokens while the session is valid. If the session ends or an expired token cannot be refreshed, the page returns to sign-in and clears private screen data. Signing out also updates other tabs in the same browser. This does not add a fixed inactivity or maximum session duration; those depend on Supabase Auth settings.
+
 For password recovery, add `https://teamcrewx.vercel.app/admin/reset-password` to the Supabase project's Authentication → URL Configuration → Redirect URLs. The admin sign-in page can then request a recovery email. The address configured in `VITE_ADMIN_EMAIL` must be able to receive Supabase Auth emails: the default email service only sends to organization members; otherwise configure custom SMTP. The recipient sets their own password on the reset page. Do not share passwords, recovery links, or service-role keys.
 
 

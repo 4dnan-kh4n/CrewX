@@ -4,6 +4,7 @@ import { allFields, defaultContent, mergeContent } from '../content/defaults';
 import { useSiteContent } from '../content/SiteContent';
 import { supabase } from '../content/supabase';
 import { isAdminUsername } from '../content/adminAuth';
+import { useAuthSession } from '../content/useAuthSession';
 import './admin.css';
 import VolunteerFormsAdmin from './VolunteerFormsAdmin';
 import BlogEditor from './BlogEditor';
@@ -44,8 +45,9 @@ function Collection({ kind, items, onChange, onError }) {
 
 export default function AdminPage() {
   const { setContent } = useSiteContent();
-  const [checking, setChecking] = useState(Boolean(supabase));
+  const {session, checking, expired} = useAuthSession(supabase);
   const [authorised, setAuthorised] = useState(false);
+  const [checkedUser, setCheckedUser] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [draft, setDraft] = useState(defaultContent);
@@ -56,19 +58,25 @@ export default function AdminPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const sections = useMemo(() => [...new Set(allFields.map(field => field.section))], []);
-  async function loadEditor() {
-    const { data: allowed, error: permissionError } = await supabase.rpc('is_site_admin');
-    if (permissionError || !allowed) { await supabase.auth.signOut(); setAuthorised(false); setError('This account does not have admin access.'); return; }
-    const { data, error: readError } = await supabase.from('site_content').select('data').eq('id','published').maybeSingle();
-    if (readError) { setError('Could not load the saved website content. Check your connection and database setup.'); setAuthorised(false); return; }
-    setDraft(mergeContent(data?.data)); setDirty(false); setAuthorised(true);
-  }
   useEffect(() => {
-    if (!supabase) return;
+    const userId = session?.user?.id;
+    if (!userId) { setAuthorised(false); setCheckedUser(null); setDraft(defaultContent); setDirty(false); setFormDirty(false); return; }
     let active = true;
-    supabase.auth.getSession().then(async ({data}) => { if (data.session && active) await loadEditor(); if (active) setChecking(false); });
-    return () => { active = false; };
-  }, []);
+    setAuthorised(false); setCheckedUser(null);
+    async function loadEditor() {
+      try {
+        const {data:allowed,error:permissionError} = await supabase.rpc('is_site_admin');
+        if (!active) return;
+        if (permissionError || !allowed) {setError(permissionError ? 'Could not check admin access. Please sign in again.' : 'This account does not have admin access.');setCheckedUser(userId);return;}
+        const {data,error:readError} = await supabase.from('site_content').select('data').eq('id','published').maybeSingle();
+        if (!active) return;
+        if (readError) {setError('Could not load the saved website content. Check your connection and database setup.');setCheckedUser(userId);return;}
+        setDraft(mergeContent(data?.data)); setDirty(false); setAuthorised(true); setCheckedUser(userId);
+      } catch { if (active) {setError('Could not check admin access. Please sign in again.');setCheckedUser(userId);} }
+    }
+    loadEditor();
+    return () => {active=false;};
+  }, [session?.user?.id]);
   useEffect(() => {
     const warn = event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } };
     window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn);
@@ -86,7 +94,7 @@ export default function AdminPage() {
         setError(message);
         return;
       }
-      setPassword(''); await loadEditor();
+      setPassword('');
     } catch { setError('Could not connect to sign in. Check your internet and try again.'); }
     finally { setBusy(false); }
   }
@@ -112,10 +120,10 @@ export default function AdminPage() {
     } catch { setError('Changes were not published. Check your connection and admin access, then try again.'); }
     finally { setBusy(false); }
   }
-  async function logout() { if ((dirty || formDirty) && !window.confirm('You have unsaved changes. Discard them and sign out?')) return; await supabase.auth.signOut(); setAuthorised(false); setDirty(false); setDraft(defaultContent); }
+  async function logout() { if ((dirty || formDirty) && !window.confirm('You have unsaved changes. Discard them and sign out?')) return; await supabase.auth.signOut({scope:'local'}); setAuthorised(false); setDirty(false); setDraft(defaultContent); }
   if (!supabase || !adminEmail) return <main className="admin-login"><div className="admin-login-box"><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Admin setup needed</h1><p>Connect the website to Supabase before using the editor. Follow the setup steps in the project README.</p><Link to="/">Back to website</Link></div></main>;
-  if (checking) return <main className="admin-login"><p>Checking your sign-in…</p></main>;
-  if (!authorised) return <main className="admin-login"><form className="admin-login-box" onSubmit={login}><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Website admin</h1><p>Sign in to manage your website.</p><label>Username or admin email<input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={e => setUsername(e.target.value)} required /></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<button className="admin-primary" disabled={busy}>{busy ? 'Please wait…' : 'Sign in'}</button><button className="admin-reset-link" type="button" disabled={busy} onClick={requestReset}>Forgot password?</button><Link to="/">Back to website</Link></form></main>;
+  if (checking || (session && checkedUser !== session.user?.id)) return <main className="admin-login"><p>Checking your sign-in…</p></main>;
+  if (!session || !authorised) return <main className="admin-login"><form className="admin-login-box" onSubmit={login}><Link to="/" className="admin-brand">crew<span>X</span></Link><h1>Website admin</h1><p>{expired ? 'Your session ended. Please sign in again.' : 'Sign in to manage your website.'}</p><label>Username or admin email<input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={e => setUsername(e.target.value)} required /></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<button className="admin-primary" disabled={busy}>{busy ? 'Please wait…' : 'Sign in'}</button><button className="admin-reset-link" type="button" disabled={busy} onClick={requestReset}>Forgot password?</button><Link to="/">Back to website</Link></form></main>;
   const sectionFields = allFields.filter(field => field.section === section);
   return <div className="admin-shell"><aside className="admin-sidebar"><Link to="/" className="admin-brand">crew<span>X</span><small>WEBSITE ADMIN</small></Link><p>Website sections</p><nav aria-label="Website sections"><button className={section === 'Blog' ? 'active' : ''} onClick={() => { setSection('Blog'); setMessage(''); }}>Blog</button><button className={section === 'Volunteer forms' ? 'active' : ''} onClick={() => { setSection('Volunteer forms'); setMessage(''); }}>Volunteer forms</button><button className={section === 'Vendor management' ? 'active' : ''} onClick={() => { setSection('Vendor management'); setMessage(''); }}>Vendor management</button>{sections.map(name => <button key={name} className={section === name ? 'active' : ''} onClick={() => { setSection(name); setMessage(''); }}>{name}</button>)}</nav><button className="admin-signout" onClick={logout}>Sign out</button></aside><main className={`admin-main${section === 'Volunteer forms' ? ' admin-main--volunteer' : ''}`}><header className="admin-top"><div><span>{section === 'Volunteer forms' || section === 'Vendor management' ? 'Manage volunteers' : 'Website content'}</span><h1>{section}</h1><p>{section === 'Volunteer forms' ? 'Create forms and review event applications.' : section === 'Vendor management' ? 'Create and update vendor logins.' : dirty ? 'You have unpublished changes.' : 'Changes are up to date.'}</p></div><div className="admin-actions"><Link to="/" target="_blank" rel="noopener noreferrer">View website ↗</Link>{section !== 'Volunteer forms' && section !== 'Vendor management' && <button type="button" className="admin-primary" disabled={!dirty || busy} onClick={publish}>{busy ? 'Publishing…' : 'Publish changes'}</button>}</div></header>{error && <p className="admin-error" role="alert">{error}</p>}{message && <p className="admin-success" role="status">{message}</p>}<div style={{display:section === 'Volunteer forms' ? 'block' : 'none'}}><VolunteerFormsAdmin onDirtyChange={setFormDirty} /></div>{section === 'Vendor management' && <VendorManagement />}{section === 'Blog' && <BlogEditor items={draft.blogPosts} onChange={items => changeList('blogPosts',items)} />}{section !== 'Volunteer forms' && section !== 'Vendor management' && section !== 'Blog' && <><div className="admin-panel"><h2>Content</h2><p>Edit the text, links and images in this section.</p>{sectionFields.map(field => field.type === 'image' ? <ImageField key={field.id} label={field.label} value={draft.values[field.id]} onChange={value => changeField(field.id,value)} onError={setError}/> : <label key={field.id}>{field.label}{field.type === 'text' && field.defaultValue.length > 75 ? <textarea rows="3" value={draft.values[field.id]} onChange={e => changeField(field.id,e.target.value)}/> : <input type={field.type === 'number' ? 'number' : 'text'} min={field.type === 'number' ? 0 : undefined} value={draft.values[field.id]} onChange={e => changeField(field.id,e.target.value)}/>}</label>)}</div>{section === '03 · Services' && <Collection kind="services" items={draft.services} onChange={items => changeList('services',items)} onError={setError}/ >}{section === 'Past events' && <Collection kind="pastEvents" items={draft.pastEvents} onChange={items => changeList('pastEvents',items)} onError={setError}/ >}{section === 'Upcoming events' && <Collection kind="upcomingEvents" items={draft.upcomingEvents} onChange={items => changeList('upcomingEvents',items)} onError={setError}/ >}</>}</main></div>;
 }
